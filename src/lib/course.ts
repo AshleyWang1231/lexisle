@@ -1,4 +1,4 @@
-import { getContentPack, type LessonPack } from "./content";
+import { getContentPack, getPackForLesson, type LessonPack } from "./content";
 
 export type StageState = "locked" | "current" | "cleared";
 
@@ -11,14 +11,22 @@ export type StageView = {
   gamesRequired: number;
 };
 
-/** Sequential Island 1 unlock: stage 1 open; N opens when N-1 cleared. */
-export function buildIsland1Stages(
-  progressByLesson: Record<
-    string,
-    { passedAt: Date | string | null; readingDone: boolean; spellingDone: boolean; activitiesJson?: string }
-  >,
+type ProgressMap = Record<
+  string,
+  {
+    passedAt: Date | string | null;
+    readingDone: boolean;
+    spellingDone: boolean;
+    activitiesJson?: string;
+  }
+>;
+
+/** Sequential unlock within one island: stage 1 open; N opens when N-1 cleared. */
+export function buildIslandStages(
+  progressByLesson: ProgressMap,
+  islandKey = "island-1",
 ): StageView[] {
-  const lessons = [...getContentPack().lessons].sort((a, b) => a.order - b.order);
+  const lessons = [...getContentPack(islandKey).lessons].sort((a, b) => a.order - b.order);
   let previousCleared = true;
   let currentAssigned = false;
 
@@ -56,6 +64,10 @@ export function buildIsland1Stages(
   });
 }
 
+/** @deprecated use buildIslandStages */
+export const buildIsland1Stages = (progress: ProgressMap) =>
+  buildIslandStages(progress, "island-1");
+
 export function isLessonUnlocked(
   lessonId: string,
   progressByLesson: Record<
@@ -68,15 +80,10 @@ export function isLessonUnlocked(
     }
   >,
 ): boolean {
-  const normalized: Record<
-    string,
-    {
-      passedAt: Date | string | null;
-      readingDone: boolean;
-      spellingDone: boolean;
-      activitiesJson?: string;
-    }
-  > = {};
+  const pack = getPackForLesson(lessonId);
+  if (!pack) return false;
+
+  const normalized: ProgressMap = {};
   for (const [id, p] of Object.entries(progressByLesson)) {
     normalized[id] = {
       passedAt: p.passedAt ?? null,
@@ -85,7 +92,7 @@ export function isLessonUnlocked(
       activitiesJson: p.activitiesJson ?? undefined,
     };
   }
-  const stages = buildIsland1Stages(normalized);
+  const stages = buildIslandStages(normalized, pack.island.id);
   const stage = stages.find((s) => s.lesson.id === lessonId);
   return !!stage && stage.state !== "locked";
 }

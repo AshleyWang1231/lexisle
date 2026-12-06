@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Shell } from "@/components/ui/Shell";
-import { completeGame, fetchContent, fetchMe, fetchUnlock } from "@/lib/client-api";
+import { completeGame, fetchContent, fetchMe, fetchUnlock, go } from "@/lib/client-api";
+import { getPackForLesson } from "@/lib/content";
 
 const PhaserGameHost = dynamic(() => import("@/components/games/PhaserGameHost"), {
   ssr: false,
@@ -29,7 +30,6 @@ type Lesson = {
 
 export default function PlayPage() {
   const params = useParams<{ lessonId: string; templateId: string }>();
-  const router = useRouter();
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [user, setUser] = useState<{ displayName?: string; role?: string; pearls?: number } | null>(
     null,
@@ -44,18 +44,19 @@ export default function PlayPage() {
   const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
+    const packMeta = getPackForLesson(params.lessonId);
     fetchUnlock(params.lessonId).then((d) => {
       if (!d.unlocked) {
         setBlocked(true);
-        router.replace("/map");
+        go(`/map/${packMeta?.island.id ?? "island-1"}`);
       }
     });
-    fetchContent().then((pack) => {
+    fetchContent(packMeta?.island.id ?? "island-1").then((pack) => {
       const found = pack.lessons.find((l: Lesson) => l.id === params.lessonId);
       setLesson(found ?? null);
     });
     fetchMe().then((d) => setUser(d.user));
-  }, [params.lessonId, router]);
+  }, [params.lessonId]);
 
   const onComplete = useCallback(
     async (payload: {
@@ -86,10 +87,12 @@ export default function PlayPage() {
     [params.lessonId, params.templateId],
   );
 
+  const packMeta = getPackForLesson(params.lessonId);
+
   if (blocked) {
     return (
       <Shell>
-        <p>This stage is locked. Returning to Coral Cove map…</p>
+        <p>This stage is locked. Returning to island map…</p>
       </Shell>
     );
   }
@@ -103,6 +106,8 @@ export default function PlayPage() {
   }
 
   const title = TITLES[params.templateId] ?? params.templateId;
+  const islandTitle = packMeta?.island.title ?? "Island";
+  const islandId = packMeta?.island.id ?? "island-1";
 
   return (
     <Shell name={user?.displayName} role={user?.role} pearls={user?.pearls}>
@@ -110,7 +115,9 @@ export default function PlayPage() {
         ← Stage: {lesson.title}
       </Link>
       <h1 className="mt-2 font-display text-3xl text-teal-950">{title}</h1>
-      <p className="text-sm text-teal-900/70">Island 1 · {lesson.title}</p>
+      <p className="text-sm text-teal-900/70">
+        {islandTitle} · {lesson.title}
+      </p>
 
       {result ? (
         <div className="card-panel mt-6 space-y-3">
@@ -125,21 +132,17 @@ export default function PlayPage() {
               <button
                 type="button"
                 className="btn-primary"
-                onClick={() => router.push(`/play/${lesson.id}/${result.nextGame}`)}
+                onClick={() => go(`/play/${lesson.id}/${result.nextGame}`)}
               >
                 Next game: {TITLES[result.nextGame] ?? result.nextGame}
               </button>
             )}
             {result.lessonPassed && (
-              <button type="button" className="btn-primary" onClick={() => router.push("/map")}>
-                Back to Coral Cove map
+              <button type="button" className="btn-primary" onClick={() => go(`/map/${islandId}`)}>
+                Back to {islandTitle} map
               </button>
             )}
-            <button
-              type="button"
-              className="btn-secondary"
-              onClick={() => router.push(`/lesson/${lesson.id}`)}
-            >
+            <button type="button" className="btn-secondary" onClick={() => go(`/lesson/${lesson.id}`)}>
               Stage hub
             </button>
             <button type="button" className="btn-secondary" onClick={() => setResult(null)}>

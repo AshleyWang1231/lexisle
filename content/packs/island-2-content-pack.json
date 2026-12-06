@@ -1,0 +1,328 @@
+{
+  "packId": "island-2-mvp",
+  "version": 1,
+  "island": {
+    "id": "island-2",
+    "slug": "shimmer-shoals",
+    "title": "Shimmer Shoals",
+    "order": 2,
+    "band": "digraphs-and-blends"
+  },
+  "passRule": { "minScore": 8, "scale": 10 },
+  "lessons": [
+    {
+      "id": "i2-l01",
+      "slug": "digraph-sh",
+      "title": "Digraph: sh",
+      "order": 1,
+      "skillTags": ["digraph", "sh"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "sh-card",
+            "title": "Two letters, one hush",
+            "body": "s and h team up for /sh/ — the quiet wave sound in ship and fish."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["sh"],
+        "words": ["ship", "fish", "shop", "shed", "rash", "wish", "shut", "mash"],
+        "phonemes": ["sh"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l02",
+      "slug": "digraph-ch",
+      "title": "Digraph: ch",
+      "order": 2,
+      "skillTags": ["digraph", "ch"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "ch-card",
+            "title": "The chop sound",
+            "body": "c and h make /ch/ as in chip and much — a short, sharp chop."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["ch"],
+        "words": ["chip", "chop", "much", "chat", "rich", "chin", "such", "chest"],
+        "phonemes": ["ch"]
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l03",
+      "slug": "digraph-th",
+      "title": "Digraph: th",
+      "order": 3,
+      "skillTags": ["digraph", "th"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "th-card",
+            "title": "Tongue tip sound",
+            "body": "t and h make /th/. Soft in this, breathy in thin — feel the tongue tip."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["th"],
+        "words": ["thin", "this", "path", "that", "math", "then", "with", "bath"],
+        "phonemes": ["th"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l04",
+      "slug": "digraph-ck-ng",
+      "title": "Digraphs: ck & ng",
+      "order": 4,
+      "skillTags": ["digraph", "ck", "ng"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "ck-ng-card",
+            "title": "End-of-word teams",
+            "body": "ck spells /k/ after a short vowel (duck). ng is the ring sound at the end of sing."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["ck", "ng"],
+        "words": ["duck", "back", "sing", "ring", "sock", "long", "neck", "song"],
+        "phonemes": ["k", "ng"]
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l05",
+      "slug": "digraph-wh",
+      "title": "Digraph: wh",
+      "order": 5,
+      "skillTags": ["digraph", "wh"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "wh-card",
+            "title": "Question starters",
+            "body": "wh often starts question words: when, which, what. Say /w/ (or soft /hw/)."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["wh"],
+        "words": ["when", "which", "whip", "whiz", "what", "wham", "whiff", "whack"],
+        "phonemes": ["w"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "flash-tide", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l06",
+      "slug": "l-blends",
+      "title": "Beginning blends: l",
+      "order": 6,
+      "skillTags": ["blend", "onset"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "l-blend-card",
+            "title": "Slide into the vowel",
+            "body": "bl, cl, fl, gl, pl, sl — say both sounds, then slide into the vowel: /b/ /l/ /a/ /ck/ → black."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["bl", "cl", "fl", "gl", "pl", "sl"],
+        "words": ["black", "clap", "flag", "glad", "plan", "slip", "blob", "flat"],
+        "phonemes": []
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l07",
+      "slug": "r-blends",
+      "title": "Beginning blends: r",
+      "order": 7,
+      "skillTags": ["blend", "onset"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "r-blend-card",
+            "title": "Growl blends",
+            "body": "br, cr, dr, fr, gr, pr, tr — keep the /r/ clear after the first consonant."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["br", "cr", "dr", "fr", "gr", "pr", "tr"],
+        "words": ["brick", "crab", "drum", "frog", "grin", "pram", "trip", "drop"],
+        "phonemes": []
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l08",
+      "slug": "ending-blends-floss",
+      "title": "Ending blends & doubles",
+      "order": 8,
+      "skillTags": ["blend", "floss", "coda"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "floss-card",
+            "title": "Short vowel, double end",
+            "body": "After a short vowel, f, l, and s often double: fluff, bell, miss. Also practice endings like -nd, -st, -mp."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["ff", "ll", "ss", "nd", "st", "mp"],
+        "words": ["fluff", "bell", "miss", "hand", "nest", "lamp", "pass", "jump"],
+        "phonemes": []
+      },
+      "games": [
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true },
+        { "templateId": "blend-wheel", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l09",
+      "slug": "tricky-words-2",
+      "title": "Tricky words set 2",
+      "order": 9,
+      "skillTags": ["tricky", "high-frequency"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "tricky2-card",
+            "title": "Shore helpers",
+            "body": "These high-frequency words bend the digraph rules — spot the odd bits and practice them."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": [],
+        "words": ["he", "she", "we", "me", "be", "they", "are", "have"],
+        "phonemes": [],
+        "tricky": true
+      },
+      "games": [
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "spell-surge", "required": true },
+        { "templateId": "sound-fill", "required": true }
+      ]
+    },
+    {
+      "id": "i2-l10",
+      "slug": "shoals-review",
+      "title": "Shimmer Shoals review",
+      "order": 10,
+      "skillTags": ["review", "digraph", "blend"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "i2-review-card",
+            "title": "Ride the shoals",
+            "body": "Mix of digraphs, blends, doubles, and tricky words from Shimmer Shoals."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["sh", "ch", "th", "ck", "ng", "wh"],
+        "words": ["ship", "chip", "thin", "duck", "when", "black", "frog", "they", "nest", "wish"],
+        "phonemes": []
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    }
+  ],
+  "harborCheck": {
+    "readingItems": [
+      { "prompt": "Which word has the /sh/ sound?", "choices": ["ship", "chip", "thin"], "answer": "ship", "mapsToLesson": "i2-l01" },
+      { "prompt": "Blend /ch/ /i/ /p/", "choices": ["chip", "ship", "chop"], "answer": "chip", "mapsToLesson": "i2-l02" },
+      { "prompt": "Which word starts with /th/?", "choices": ["thin", "chin", "shin"], "answer": "thin", "mapsToLesson": "i2-l03" },
+      { "prompt": "Find the word that ends with ck", "choices": ["duck", "dung", "dusk"], "answer": "duck", "mapsToLesson": "i2-l04" },
+      { "prompt": "Which word starts with wh?", "choices": ["when", "hen", "win"], "answer": "when", "mapsToLesson": "i2-l05" },
+      { "prompt": "Blend /b/ /l/ /a/ /ck/", "choices": ["black", "back", "block"], "answer": "black", "mapsToLesson": "i2-l06" },
+      { "prompt": "Which word has an r-blend?", "choices": ["frog", "flog", "fog"], "answer": "frog", "mapsToLesson": "i2-l07" },
+      { "prompt": "Which is a tricky word?", "choices": ["they", "ship", "nest"], "answer": "they", "mapsToLesson": "i2-l09" }
+    ],
+    "spellingItems": [
+      { "promptAudioHint": "ship", "answer": "ship", "mapsToLesson": "i2-l01" },
+      { "promptAudioHint": "chip", "answer": "chip", "mapsToLesson": "i2-l02" },
+      { "promptAudioHint": "path", "answer": "path", "mapsToLesson": "i2-l03" },
+      { "promptAudioHint": "sing", "answer": "sing", "mapsToLesson": "i2-l04" },
+      { "promptAudioHint": "when", "answer": "when", "mapsToLesson": "i2-l05" },
+      { "promptAudioHint": "flag", "answer": "flag", "mapsToLesson": "i2-l06" },
+      { "promptAudioHint": "drum", "answer": "drum", "mapsToLesson": "i2-l07" },
+      { "promptAudioHint": "they", "answer": "they", "mapsToLesson": "i2-l09" }
+    ],
+    "stopAfterErrors": 5,
+    "readingTargetCount": 5,
+    "spellingTargetCount": 5
+  },
+  "templates": [
+    "echo-shells",
+    "blend-wheel",
+    "flash-tide",
+    "sound-fill",
+    "spell-surge"
+  ]
+}

@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   const results: { answer: string; correct: boolean; mapsToLesson: string; prompt?: string }[] =
     body.results ?? [];
 
-  const pack = getContentPack();
+  const pack = getContentPack(body.islandId ?? "island-1");
   const score = results.filter((r) => r.correct).length;
   const errors = results.filter((r) => !r.correct);
   const maxScore =

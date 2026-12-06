@@ -8,3 +8,9 @@ export function withBasePath(path: string) {
   if (!path.startsWith("/")) return `${base}/${path}`;
   return `${base}${path}`;
 }
+
+/** Hard navigate — more reliable than soft router on static Pages export. */
+export function go(path: string) {
+  const withSlash = path.endsWith("/") || path.includes("?") ? path : `${path}/`;
+  window.location.assign(withBasePath(withSlash));
+}

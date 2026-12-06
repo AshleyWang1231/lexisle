@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/db";
-import { getContentPack } from "@/lib/content";
+import { getLesson } from "@/lib/content";
 
 export async function GET() {
   const user = await getSessionUser();
@@ -13,7 +13,6 @@ export async function GET() {
     where: { classId: user.classId ?? undefined, role: "student" },
   });
 
-  const pack = getContentPack();
   const rows = [];
 
   for (const s of students) {
@@ -42,7 +41,7 @@ export async function GET() {
       targets: targets.map((t) => ({
         lessonId: t.lessonId,
         track: t.track,
-        title: pack.lessons.find((l) => l.id === t.lessonId)?.title ?? t.lessonId,
+        title: getLesson(t.lessonId)?.title ?? t.lessonId,
       })),
       lessonsPassed: progress.filter((p) => p.passedAt).length,
       lessonsStarted: progress.length,

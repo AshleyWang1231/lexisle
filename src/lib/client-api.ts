@@ -12,7 +12,9 @@ import {
   demoTeacherSummary,
   demoUnlock,
 } from "./demo-store";
-import { isStaticDemo, withBasePath } from "./static-demo";
+import { go, isStaticDemo, withBasePath } from "./static-demo";
+
+export { go };
 
 async function apiFetch(path: string, init?: RequestInit) {
   const res = await fetch(withBasePath(path), init);
@@ -48,9 +50,9 @@ export async function fetchMe() {
   return data;
 }
 
-export async function fetchContent() {
-  if (isStaticDemo()) return getContentPack();
-  const { data } = await apiFetch("/api/content");
+export async function fetchContent(islandKey = "island-1") {
+  if (isStaticDemo()) return getContentPack(islandKey);
+  const { data } = await apiFetch(`/api/content?island=${encodeURIComponent(islandKey)}`);
   return data;
 }
 
@@ -80,6 +82,7 @@ export async function completeGame(body: Record<string, unknown>) {
 export async function submitHarbor(body: {
   track: string;
   results: { answer: string; correct: boolean; mapsToLesson: string }[];
+  islandId?: string;
 }) {
   if (isStaticDemo()) return demoHarborSubmit(body);
   const { data } = await apiFetch("/api/harbor/submit", {
