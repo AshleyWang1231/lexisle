@@ -2,23 +2,19 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { login } from "@/lib/client-api";
+import { isStaticDemo } from "@/lib/static-demo";
 
 export default function HomePage() {
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function login(role: "student" | "teacher") {
+  async function doLogin(role: "student" | "teacher") {
     setBusy(role);
     setError(null);
     try {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ role }),
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Login failed");
+      await login(role);
       router.push(role === "teacher" ? "/desk" : "/map");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Login failed");
@@ -45,7 +41,7 @@ export default function HomePage() {
             type="button"
             className="btn-primary bg-coral-600 hover:bg-coral-700"
             disabled={!!busy}
-            onClick={() => login("student")}
+            onClick={() => doLogin("student")}
           >
             {busy === "student" ? "Entering…" : "Play Island 1"}
           </button>
@@ -53,14 +49,17 @@ export default function HomePage() {
             type="button"
             className="btn-secondary border-sand-100/40 bg-white/15 text-sand-50 hover:bg-white/25"
             disabled={!!busy}
-            onClick={() => login("teacher")}
+            onClick={() => doLogin("teacher")}
           >
             {busy === "teacher" ? "Entering…" : "Open Teacher Desk"}
           </button>
         </div>
         {error && <p className="mt-4 text-sand-50">{error}</p>}
         <p className="mt-8 text-sm text-sand-100/70">
-          Demo login — no password. Island 2 is not on this branch.
+          Demo login — no password.
+          {isStaticDemo()
+            ? " Progress is saved in this browser only (GitHub Pages static demo)."
+            : " Island 2 is not on this branch."}
         </p>
       </div>
     </div>

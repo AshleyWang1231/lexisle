@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { Shell } from "@/components/ui/Shell";
+import { completeGame, fetchContent, fetchMe, fetchUnlock } from "@/lib/client-api";
 
 const PhaserGameHost = dynamic(() => import("@/components/games/PhaserGameHost"), {
   ssr: false,
@@ -43,23 +44,17 @@ export default function PlayPage() {
   const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
-    fetch(`/api/course/unlock?lessonId=${params.lessonId}`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (!d.unlocked) {
-          setBlocked(true);
-          router.replace("/map");
-        }
-      });
-    fetch("/api/content")
-      .then((r) => r.json())
-      .then((pack) => {
-        const found = pack.lessons.find((l: Lesson) => l.id === params.lessonId);
-        setLesson(found ?? null);
-      });
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => setUser(d.user));
+    fetchUnlock(params.lessonId).then((d) => {
+      if (!d.unlocked) {
+        setBlocked(true);
+        router.replace("/map");
+      }
+    });
+    fetchContent().then((pack) => {
+      const found = pack.lessons.find((l: Lesson) => l.id === params.lessonId);
+      setLesson(found ?? null);
+    });
+    fetchMe().then((d) => setUser(d.user));
   }, [params.lessonId, router]);
 
   const onComplete = useCallback(
@@ -70,20 +65,15 @@ export default function PlayPage() {
       itemResults: { word: string; correct: boolean }[];
     }) => {
       setSaving(true);
-      const res = await fetch("/api/game/complete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          lessonId: params.lessonId,
-          templateId: params.templateId,
-          score: payload.score,
-          maxScore: 10,
-          durationSec: payload.durationSec,
-          itemResults: payload.itemResults,
-          source: "lesson",
-        }),
+      const data = await completeGame({
+        lessonId: params.lessonId,
+        templateId: params.templateId,
+        score: payload.score,
+        maxScore: 10,
+        durationSec: payload.durationSec,
+        itemResults: payload.itemResults,
+        source: "lesson",
       });
-      const data = await res.json();
       setResult({
         score: payload.score,
         pearls: data.pearls,

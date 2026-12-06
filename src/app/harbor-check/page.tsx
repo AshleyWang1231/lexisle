@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
+import { fetchContent, fetchMe, submitHarbor } from "@/lib/client-api";
 
 type PackLite = {
   harborCheck: {
@@ -28,13 +29,10 @@ export default function HarborCheckPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetch("/api/content")
-      .then((r) => r.json())
+    fetchContent()
       .then(setPack)
       .catch(() => setPack(null));
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => setUser(d.user));
+    fetchMe().then((d) => setUser(d.user));
   }, []);
 
   const items = useMemo(() => {
@@ -48,12 +46,7 @@ export default function HarborCheckPage() {
     nextResults: { answer: string; correct: boolean; mapsToLesson: string }[],
   ) {
     setBusy(true);
-    const res = await fetch("/api/harbor/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ track, results: nextResults }),
-    });
-    const data = await res.json();
+    const data = await submitHarbor({ track, results: nextResults });
     setBusy(false);
     setDone({ score: data.score, maxScore: data.maxScore, bothComplete: data.bothComplete });
     if (track === "reading" && !data.bothComplete) {

@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
+import { completeGame, fetchDue, fetchMe } from "@/lib/client-api";
 
 const PhaserGameHost = dynamic(() => import("@/components/games/PhaserGameHost"), {
   ssr: false,
@@ -18,12 +19,8 @@ export default function PracticePage() {
   const [done, setDone] = useState(false);
 
   const load = useCallback(() => {
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => setUser(d.user));
-    fetch("/api/srs/due")
-      .then((r) => r.json())
-      .then((d) => setCards(d.cards ?? []));
+    fetchMe().then((d) => setUser(d.user));
+    fetchDue().then((d) => setCards(d.cards ?? []));
   }, []);
 
   useEffect(() => {
@@ -39,16 +36,12 @@ export default function PracticePage() {
     durationSec: number;
     itemResults: { word: string; correct: boolean }[];
   }) {
-    await fetch("/api/game/complete", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        templateId,
-        score: payload.score,
-        durationSec: payload.durationSec,
-        itemResults: payload.itemResults,
-        source: "practice",
-      }),
+    await completeGame({
+      templateId,
+      score: payload.score,
+      durationSec: payload.durationSec,
+      itemResults: payload.itemResults,
+      source: "practice",
     });
     setDone(true);
     load();
