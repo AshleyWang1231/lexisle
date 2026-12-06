@@ -39,13 +39,14 @@ export default function PhaserGameHost({ templateId, wordSet, onComplete }: Prop
       game = new Phaser.Game({
         type: Phaser.AUTO,
         width: 800,
-        height: 480,
+        height: 520,
         parent: hostRef.current,
-        backgroundColor: "#0b3d4a",
+        backgroundColor: "#062a33",
         scale: {
           mode: Phaser.Scale.FIT,
           autoCenter: Phaser.Scale.CENTER_BOTH,
         },
+        audio: { disableWebAudio: false },
       });
 
       game.scene.add(
@@ -79,7 +80,7 @@ export default function PhaserGameHost({ templateId, wordSet, onComplete }: Prop
   return (
     <div
       ref={hostRef}
-      className="mx-auto aspect-[800/480] w-full max-w-[800px] overflow-hidden rounded-2xl border border-teal-900/20 bg-teal-950 shadow-lg"
+      className="mx-auto aspect-[800/520] w-full max-w-[800px] overflow-hidden rounded-2xl border border-teal-900/20 bg-teal-950 shadow-lg"
     />
   );
 }
