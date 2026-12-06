@@ -11,8 +11,8 @@ export type StageView = {
   gamesRequired: number;
 };
 
-/** Sequential Island 1 unlock: stage 1 open; N opens when N-1 cleared. */
-export function buildIsland1Stages(
+/** Sequential island unlock: stage 1 open; N opens when N-1 cleared (≥8/10 games). */
+export function buildIslandStages(
   progressByLesson: Record<
     string,
     { passedAt: Date | string | null; readingDone: boolean; spellingDone: boolean; activitiesJson?: string }
@@ -56,6 +56,9 @@ export function buildIsland1Stages(
   });
 }
 
+/** @deprecated use buildIslandStages */
+export const buildIsland1Stages = buildIslandStages;
+
 export function isLessonUnlocked(
   lessonId: string,
   progressByLesson: Record<
@@ -85,7 +88,7 @@ export function isLessonUnlocked(
       activitiesJson: p.activitiesJson ?? undefined,
     };
   }
-  const stages = buildIsland1Stages(normalized);
+  const stages = buildIslandStages(normalized);
   const stage = stages.find((s) => s.lesson.id === lessonId);
   return !!stage && stage.state !== "locked";
 }

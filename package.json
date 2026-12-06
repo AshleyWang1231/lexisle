@@ -11,7 +11,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:reset": "prisma db push --force-reset && tsx prisma/seed.ts",
     "postinstall": "prisma generate",
-    "check:sm2": "tsx -e \"import { selfCheck } from './src/lib/srs/sm2'; selfCheck(); console.log('sm2 ok')\""
+    "check:sm2": "tsx -e \"import { selfCheck } from './src/lib/srs/sm2'; selfCheck(); console.log('sm2 ok')\"",
+    "check:island6": "tsx scripts/check-island6.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

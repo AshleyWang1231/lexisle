@@ -1,6 +1,6 @@
 # LexIsle
 
-Original-IP structured literacy MVP: Harbor Check → Coral Cove lessons → Phaser games → Pearls → Teacher Desk → SM-2 Pearl Practice.
+Original-IP structured literacy MVP: Harbor Check → Tidechoir Cay (Island 6) long-vowel / pattern / affix lessons → Phaser games → Pearls → Teacher Desk → SM-2 Pearl Practice.
 
 ## Quick start
 
@@ -23,7 +23,7 @@ Next.js App Router · TypeScript · Tailwind · Prisma + SQLite · Phaser 3
 
 ## Content
 
-Island 1 pack: `content/packs/island-1-content-pack.json` (10 lessons + Harbor Check items).
+Active course: Island 6 **Tidechoir Cay** — `content/packs/island-6-content-pack.json` (10 stages aligned to mid-phonics long vowels → patterns → soft c/g → suffixes → tricky words + Harbor Check). Island 1 pack remains at `content/packs/island-1-content-pack.json`.
 
 ## IP
 

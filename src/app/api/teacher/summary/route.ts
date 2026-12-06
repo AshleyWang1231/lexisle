@@ -59,5 +59,5 @@ export async function GET() {
     });
   }
 
-  return NextResponse.json({ className: "Coral Cove Demo Class", students: rows });
+  return NextResponse.json({ className: "Tidechoir Cay Demo Class", students: rows });
 }

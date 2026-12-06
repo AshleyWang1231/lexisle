@@ -99,7 +99,7 @@ export default function PlayPage() {
   if (blocked) {
     return (
       <Shell>
-        <p>This stage is locked. Returning to Coral Cove map…</p>
+        <p>This stage is locked. Returning to Tidechoir Cay map…</p>
       </Shell>
     );
   }
@@ -120,7 +120,7 @@ export default function PlayPage() {
         ← Stage: {lesson.title}
       </Link>
       <h1 className="mt-2 font-display text-3xl text-teal-950">{title}</h1>
-      <p className="text-sm text-teal-900/70">Island 1 · {lesson.title}</p>
+      <p className="text-sm text-teal-900/70">Island 6 · {lesson.title}</p>
 
       {result ? (
         <div className="card-panel mt-6 space-y-3">
@@ -128,7 +128,7 @@ export default function PlayPage() {
             Score {result.score}/10 {result.score >= 8 ? "— passed!" : "— need 8+ to clear this game"}
           </p>
           {result.lessonPassed && (
-            <p className="text-teal-800">Stage cleared — next Coral Cove stage unlocked on the map.</p>
+            <p className="text-teal-800">Stage cleared — next Tidechoir Cay stage unlocked on the map.</p>
           )}
           <div className="flex flex-wrap gap-2">
             {result.nextGame && !result.lessonPassed && (
@@ -142,7 +142,7 @@ export default function PlayPage() {
             )}
             {result.lessonPassed && (
               <button type="button" className="btn-primary" onClick={() => router.push("/map")}>
-                Back to Coral Cove map
+                Back to Tidechoir Cay map
               </button>
             )}
             <button

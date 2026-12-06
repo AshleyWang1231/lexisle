@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Shell } from "@/components/ui/Shell";
 import { getSessionUser } from "@/lib/auth";
 import { TEMPLATE_TITLES, getContentPack } from "@/lib/content";
-import { buildIsland1Stages } from "@/lib/course";
+import { buildIslandStages } from "@/lib/course";
 import { prisma } from "@/lib/db";
 
 export default async function MapPage() {
@@ -16,7 +17,7 @@ export default async function MapPage() {
     where: { studentId: user.id },
   });
   const progressByLesson = Object.fromEntries(progress.map((p) => [p.lessonId, p]));
-  const stages = buildIsland1Stages(progressByLesson);
+  const stages = buildIslandStages(progressByLesson);
   const cleared = stages.filter((s) => s.state === "cleared").length;
   const current = stages.find((s) => s.state === "current");
 
@@ -24,7 +25,7 @@ export default async function MapPage() {
     <Shell name={user.displayName} role={user.role} pearls={user.pearls}>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm uppercase tracking-widest text-teal-800/70">Island 1</p>
+          <p className="text-sm uppercase tracking-widest text-teal-800/70">Island 6</p>
           <h1 className="font-display text-4xl text-teal-950">{pack.island.title}</h1>
           <p className="mt-1 text-teal-900/80">
             Phonics course · {pack.island.band} · {cleared}/{stages.length} stages cleared
@@ -42,11 +43,22 @@ export default async function MapPage() {
         </div>
       </div>
 
+      <div className="card-panel mb-8 overflow-hidden p-0">
+        <Image
+          src="/lexisle-island6-map.png"
+          alt="Tidechoir Cay island map"
+          width={1280}
+          height={720}
+          className="h-auto w-full object-cover"
+          priority
+        />
+      </div>
+
       <section className="card-panel mb-8">
         <h2 className="font-display text-xl text-teal-950">Course path</h2>
         <p className="mt-1 text-sm text-teal-900/70">
           Clear each stage (all required games ≥ 8/10) to unlock the next. Original LexIsle sequence —
-          letter sounds → CVC → tricky words → review.
+          long vowels → patterns → soft c/g → suffixes → tricky words.
         </p>
         <ol className="mt-4 flex flex-wrap gap-2 text-sm">
           {stages.map((s) => (
