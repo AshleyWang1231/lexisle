@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -8,6 +7,7 @@ import { Shell } from "@/components/ui/Shell";
 import { fetchMap, go } from "@/lib/client-api";
 import { TEMPLATE_TITLES, getContentPack } from "@/lib/content";
 import { buildIslandStages } from "@/lib/course";
+import { withBasePath } from "@/lib/static-demo";
 
 type UserLite = { displayName?: string | null; role?: string; pearls?: number };
 
@@ -100,13 +100,13 @@ export default function IslandMapPage() {
 
       {pack.island.id === "island-6" && (
         <div className="card-panel mb-8 overflow-hidden p-0">
-          <Image
-            src="/lexisle-island6-map.png"
+          {/* ponytail: plain img + withBasePath — next/image skipped basePath on Pages export */}
+          <img
+            src={withBasePath("/lexisle-island6-map.png")}
             alt="Tidechoir Cay island map"
             width={1280}
             height={720}
             className="h-auto w-full object-cover"
-            priority
           />
         </div>
       )}
