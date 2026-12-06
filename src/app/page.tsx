@@ -33,11 +33,12 @@ export default function HomePage() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,#7ec8c088,transparent_45%),radial-gradient(circle_at_80%_20%,#f2cc8f66,transparent_40%),linear-gradient(180deg,#0b3d4a_0%,#1a7a8c_45%,#cfe4de_100%)]"
       />
       <div className="relative mx-auto flex min-h-screen max-w-4xl flex-col justify-center px-6 py-16">
-        <p className="mb-2 text-sm uppercase tracking-[0.25em] text-sand-100/80">Structured literacy</p>
+        <p className="mb-2 text-sm uppercase tracking-[0.25em] text-sand-100/80">Island 1 course</p>
         <h1 className="font-display text-6xl leading-none text-sand-50 md:text-7xl">LexIsle</h1>
+        <p className="mt-2 font-display text-3xl text-sand-100/90">Coral Cove</p>
         <p className="mt-4 max-w-xl text-lg text-sand-100/90">
-          Harbor Check, Coral Cove lessons, and reading–spelling games — original adventures for young
-          readers.
+          Ordered phonics stages → play each level&apos;s games → clear the stage to unlock the next.
+          Home → Island map → Stage → Games.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <button
@@ -46,7 +47,7 @@ export default function HomePage() {
             disabled={!!busy}
             onClick={() => login("student")}
           >
-            {busy === "student" ? "Entering…" : "Play as student"}
+            {busy === "student" ? "Entering…" : "Play Island 1"}
           </button>
           <button
             type="button"
@@ -58,7 +59,9 @@ export default function HomePage() {
           </button>
         </div>
         {error && <p className="mt-4 text-sand-50">{error}</p>}
-        <p className="mt-8 text-sm text-sand-100/70">Demo login — no password. Seed creates sample accounts.</p>
+        <p className="mt-8 text-sm text-sand-100/70">
+          Demo login — no password. Island 2 is not on this branch.
+        </p>
       </div>
     </div>
   );

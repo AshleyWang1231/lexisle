@@ -2,7 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Shell } from "@/components/ui/Shell";
 import { getSessionUser } from "@/lib/auth";
-import { getContentPack } from "@/lib/content";
+import { TEMPLATE_TITLES, getContentPack } from "@/lib/content";
+import { buildIsland1Stages } from "@/lib/course";
 import { prisma } from "@/lib/db";
 
 export default async function MapPage() {
@@ -11,105 +12,127 @@ export default async function MapPage() {
   if (user.role !== "student") redirect("/desk");
 
   const pack = getContentPack();
-  const targets = await prisma.target.findMany({
-    where: { studentId: user.id, status: "active" },
-  });
   const progress = await prisma.lessonProgress.findMany({
     where: { studentId: user.id },
   });
-  const challenges = await prisma.challengeAttempt.count({
-    where: { studentId: user.id },
-  });
-  const due = await prisma.srsCard.count({
-    where: { studentId: user.id, dueAt: { lte: new Date() } },
-  });
-
-  const targetLessonIds = new Set(targets.map((t) => t.lessonId));
   const progressByLesson = Object.fromEntries(progress.map((p) => [p.lessonId, p]));
+  const stages = buildIsland1Stages(progressByLesson);
+  const cleared = stages.filter((s) => s.state === "cleared").length;
+  const current = stages.find((s) => s.state === "current");
 
   return (
     <Shell name={user.displayName} role={user.role} pearls={user.pearls}>
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
+          <p className="text-sm uppercase tracking-widest text-teal-800/70">Island 1</p>
           <h1 className="font-display text-4xl text-teal-950">{pack.island.title}</h1>
-          <p className="mt-1 text-teal-900/80">Island 1 · {pack.island.band}</p>
+          <p className="mt-1 text-teal-900/80">
+            Phonics course · {pack.island.band} · {cleared}/{stages.length} stages cleared
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {challenges < 2 && (
-            <Link href="/harbor-check" className="btn-primary">
-              Take Harbor Check
+          <Link href="/harbor-check" className="btn-secondary">
+            Harbor Check
+          </Link>
+          {current && (
+            <Link href={`/lesson/${current.lesson.id}`} className="btn-primary">
+              Continue: {current.lesson.title}
             </Link>
           )}
-          <Link href="/practice" className="btn-secondary">
-            Pearl Practice {due > 0 ? `(${due} due)` : ""}
-          </Link>
         </div>
       </div>
 
-      {targets.length > 0 ? (
-        <section className="card-panel mb-8">
-          <h2 className="font-display text-xl text-teal-950">My targets</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {targets.map((t) => {
-              const lesson = pack.lessons.find((l) => l.id === t.lessonId);
-              return (
-                <li key={`${t.lessonId}-${t.track}`}>
-                  <Link
-                    href={`/lesson/${t.lessonId}`}
-                    className={`inline-block rounded-full px-3 py-1 text-sm ${
-                      t.track === "reading"
-                        ? "bg-sky-100 text-sky-900"
-                        : "bg-pink-100 text-pink-900"
-                    }`}
-                  >
-                    {lesson?.title ?? t.lessonId} · {t.track}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ) : (
-        <section className="card-panel mb-8">
-          <p>
-            No targets yet.{" "}
-            <Link href="/harbor-check" className="underline">
-              Complete Harbor Check
-            </Link>{" "}
-            to unlock your path — or open any lesson below in free play.
-          </p>
-        </section>
-      )}
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        {pack.lessons.map((lesson) => {
-          const p = progressByLesson[lesson.id];
-          const isTarget = targetLessonIds.has(lesson.id);
-          return (
-            <Link
-              key={lesson.id}
-              href={`/lesson/${lesson.id}`}
-              className={`card-panel transition hover:-translate-y-0.5 hover:border-teal-700/40 ${
-                isTarget ? "ring-2 ring-coral-600/40" : ""
+      <section className="card-panel mb-8">
+        <h2 className="font-display text-xl text-teal-950">Course path</h2>
+        <p className="mt-1 text-sm text-teal-900/70">
+          Clear each stage (all required games ≥ 8/10) to unlock the next. Original LexIsle sequence —
+          letter sounds → CVC → tricky words → review.
+        </p>
+        <ol className="mt-4 flex flex-wrap gap-2 text-sm">
+          {stages.map((s) => (
+            <li
+              key={s.lesson.id}
+              className={`rounded-full px-3 py-1 ${
+                s.state === "cleared"
+                  ? "bg-teal-800 text-sand-50"
+                  : s.state === "current"
+                    ? "bg-coral-600 text-sand-50"
+                    : "bg-sand-100 text-teal-900/50"
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display text-xl text-teal-950">
-                  {lesson.order}. {lesson.title}
-                </h3>
-                {p?.passedAt ? (
-                  <span className="text-sm text-teal-700">Passed</span>
-                ) : isTarget ? (
-                  <span className="text-sm text-coral-700">Target</span>
-                ) : null}
+              {s.lesson.order}. {s.lesson.skillTags[0] ?? "lesson"}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div className="relative space-y-3">
+        {stages.map((s, i) => {
+          const gamesLabel = s.lesson.games
+            .map((g) => TEMPLATE_TITLES[g.templateId] ?? g.templateId)
+            .join(" · ");
+          const locked = s.state === "locked";
+          const body = (
+            <div
+              className={`card-panel flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between ${
+                s.state === "current"
+                  ? "ring-2 ring-coral-600/50"
+                  : s.state === "cleared"
+                    ? "border-teal-700/30"
+                    : "opacity-60"
+              }`}
+            >
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-display text-lg text-teal-950">
+                    Stage {s.lesson.order}: {s.lesson.title}
+                  </span>
+                  {s.state === "cleared" && (
+                    <span className="text-xs font-semibold uppercase text-teal-700">Cleared</span>
+                  )}
+                  {s.state === "current" && (
+                    <span className="text-xs font-semibold uppercase text-coral-700">Current</span>
+                  )}
+                  {s.state === "locked" && (
+                    <span className="text-xs font-semibold uppercase text-teal-900/40">Locked</span>
+                  )}
+                </div>
+                <p className="mt-1 text-sm text-teal-900/75">
+                  Skills: {s.lesson.skillTags.join(", ")}
+                  {s.lesson.wordSet.graphemes?.length
+                    ? ` · graphemes ${s.lesson.wordSet.graphemes.join(" ")}`
+                    : ""}
+                </p>
+                <p className="mt-1 text-xs text-teal-900/60">
+                  Play: {gamesLabel} · games {s.gamesPassed}/{s.gamesRequired}
+                  {" · "}
+                  Reading {s.readingDone ? "✓" : "○"} · Spelling {s.spellingDone ? "✓" : "○"}
+                </p>
               </div>
-              <p className="mt-2 text-sm text-teal-900/70">
-                {lesson.games.map((g) => g.templateId).join(" · ")}
-              </p>
-              <p className="mt-2 text-xs text-teal-900/60">
-                Reading {p?.readingDone ? "✓" : "○"} · Spelling {p?.spellingDone ? "✓" : "○"}
-              </p>
-            </Link>
+              {!locked && (
+                <span className="btn-primary shrink-0 text-center">
+                  {s.state === "cleared" ? "Replay" : "Enter stage"}
+                </span>
+              )}
+            </div>
+          );
+
+          return (
+            <div key={s.lesson.id} className="relative">
+              {i < stages.length - 1 && (
+                <div
+                  aria-hidden
+                  className="absolute left-6 top-full z-0 h-3 w-0.5 bg-teal-800/20 sm:left-8"
+                />
+              )}
+              {locked ? (
+                <div aria-disabled className="cursor-not-allowed">
+                  {body}
+                </div>
+              ) : (
+                <Link href={`/lesson/${s.lesson.id}`}>{body}</Link>
+              )}
+            </div>
           );
         })}
       </div>
