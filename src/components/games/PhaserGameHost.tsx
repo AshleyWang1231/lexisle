@@ -30,10 +30,15 @@ export default function PhaserGameHost({ templateId, wordSet, onComplete }: Prop
     (async () => {
       const Phaser = (await import("phaser")).default;
       const { SCENE_BY_TEMPLATE } = await import("@/games/phaser-game-stubs");
+      // Showcase path: always use store-wired juiced BlendWheelScene for blend-wheel
+      const { BlendWheelScene } = await import("@/games/BlendWheelScene");
       if (cancelled || !hostRef.current) return;
       hostRef.current.innerHTML = "";
 
-      const SceneClass = SCENE_BY_TEMPLATE[templateId] ?? SCENE_BY_TEMPLATE["flash-tide"];
+      const SceneClass =
+        templateId === "blend-wheel"
+          ? BlendWheelScene
+          : (SCENE_BY_TEMPLATE[templateId] ?? SCENE_BY_TEMPLATE["flash-tide"]);
       const key = templateId;
 
       game = new Phaser.Game({
@@ -41,7 +46,7 @@ export default function PhaserGameHost({ templateId, wordSet, onComplete }: Prop
         width: 800,
         height: 520,
         parent: hostRef.current,
-        backgroundColor: "#062a33",
+        backgroundColor: "#0a4a5c",
         scale: {
           mode: Phaser.Scale.FIT,
           autoCenter: Phaser.Scale.CENTER_BOTH,
