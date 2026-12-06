@@ -1,40 +1,60 @@
+"use client";
+
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
-import { getSessionUser } from "@/lib/auth";
-import { TEMPLATE_TITLES, getLesson, READING_TEMPLATES, SPELLING_TEMPLATES } from "@/lib/content";
-import { isLessonUnlocked, nextPlayableGame } from "@/lib/course";
-import { prisma } from "@/lib/db";
+import { fetchUnlock } from "@/lib/client-api";
+import {
+  TEMPLATE_TITLES,
+  getLesson,
+  READING_TEMPLATES,
+  SPELLING_TEMPLATES,
+} from "@/lib/content";
+import { nextPlayableGame } from "@/lib/course";
 
-export default async function LessonPage({
-  params,
-}: {
-  params: Promise<{ lessonId: string }>;
-}) {
-  const user = await getSessionUser();
-  if (!user) redirect("/");
-  const { lessonId } = await params;
-  const lesson = getLesson(lessonId);
-  if (!lesson) notFound();
+type UserLite = { displayName?: string | null; role?: string; pearls?: number };
 
-  const allProgress = await prisma.lessonProgress.findMany({
-    where: { studentId: user.id },
-  });
-  const progressByLesson = Object.fromEntries(allProgress.map((p) => [p.lessonId, p]));
-  if (!isLessonUnlocked(lessonId, progressByLesson)) {
-    redirect("/map");
+export default function LessonPage() {
+  const params = useParams<{ lessonId: string }>();
+  const router = useRouter();
+  const lesson = getLesson(params.lessonId);
+  const [user, setUser] = useState<UserLite | null>(null);
+  const [activities, setActivities] = useState<
+    Record<string, { score: number; passed: boolean }>
+  >({});
+  const [cleared, setCleared] = useState(false);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    if (!lesson) {
+      router.replace("/map");
+      return;
+    }
+    fetchUnlock(params.lessonId).then((data) => {
+      if (data.error || data.unlocked === false) {
+        router.replace(data.error ? "/" : "/map");
+        return;
+      }
+      setUser(data.user ?? null);
+      setActivities(data.activities ?? {});
+      setCleared(!!data.cleared);
+      setReady(true);
+    });
+  }, [lesson, params.lessonId, router]);
+
+  if (!lesson || !ready) {
+    return (
+      <Shell>
+        <p>Loading stage…</p>
+      </Shell>
+    );
   }
 
-  const progress = progressByLesson[lessonId];
-  const activities = JSON.parse(progress?.activitiesJson || "{}") as Record<
-    string,
-    { score: number; passed: boolean }
-  >;
   const nextGame = nextPlayableGame(lesson, activities);
-  const cleared = !!progress?.passedAt;
 
   return (
-    <Shell name={user.displayName} role={user.role} pearls={user.pearls}>
+    <Shell name={user?.displayName} role={user?.role} pearls={user?.pearls}>
       <Link href="/map" className="text-sm text-teal-800 underline">
         ← Coral Cove map
       </Link>

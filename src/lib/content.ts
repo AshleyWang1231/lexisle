@@ -1,5 +1,4 @@
-import { readFileSync } from "fs";
-import path from "path";
+import packJson from "../../content/packs/island-1-content-pack.json";
 
 export type StrategyCard = { id: string; title: string; body: string };
 export type LessonGame = { templateId: string; required: boolean };
@@ -54,13 +53,8 @@ export type ContentPack = {
   templates: string[];
 };
 
-let cached: ContentPack | null = null;
-
 export function getContentPack(): ContentPack {
-  if (cached) return cached;
-  const file = path.join(process.cwd(), "content/packs/island-1-content-pack.json");
-  cached = JSON.parse(readFileSync(file, "utf8")) as ContentPack;
-  return cached;
+  return packJson as ContentPack;
 }
 
 export function getLesson(lessonId: string): LessonPack | undefined {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
+import { fetchMe, importWords } from "@/lib/client-api";
 
 const SAMPLE = `word,definition,phonemes,lessonHint
 ship,a boat that travels on water,sh-i-p,
@@ -23,33 +24,23 @@ export default function ImportPage() {
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => setUser(d.user));
+    fetchMe().then((d) => setUser(d.user));
   }, []);
 
   async function runPreview() {
-    const res = await fetch("/api/import/words", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, preview: true }),
-    });
-    setPreview(await res.json());
+    const data = await importWords({ text, preview: true });
+    setPreview(data as { count: number; preview: { word: string }[] });
   }
 
   async function commit() {
-    const res = await fetch("/api/import/words", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, name, preview: false }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
+    const data = await importWords({ text, name, preview: false });
+    if (!data.ok && data.error) {
       setMessage(data.error || "Import failed");
       return;
     }
     setMessage(
-      `Imported ${data.count} words → seeded SRS for ${data.seededStudents} student(s).`,
+      data.message ||
+        `Imported ${data.count} words → seeded SRS for ${data.seededStudents ?? 0} student(s).`,
     );
   }
 

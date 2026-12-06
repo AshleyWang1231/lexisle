@@ -1,27 +1,62 @@
+"use client";
+
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
-import { getSessionUser } from "@/lib/auth";
+import { fetchMap } from "@/lib/client-api";
 import { TEMPLATE_TITLES, getContentPack } from "@/lib/content";
 import { buildIsland1Stages } from "@/lib/course";
-import { prisma } from "@/lib/db";
 
-export default async function MapPage() {
-  const user = await getSessionUser();
-  if (!user) redirect("/");
-  if (user.role !== "student") redirect("/desk");
+type UserLite = { displayName?: string | null; role?: string; pearls?: number };
 
-  const pack = getContentPack();
-  const progress = await prisma.lessonProgress.findMany({
-    where: { studentId: user.id },
-  });
-  const progressByLesson = Object.fromEntries(progress.map((p) => [p.lessonId, p]));
-  const stages = buildIsland1Stages(progressByLesson);
+export default function MapPage() {
+  const router = useRouter();
+  const pack = useMemo(() => getContentPack(), []);
+  const [user, setUser] = useState<UserLite | null>(null);
+  const [progressByLesson, setProgressByLesson] = useState<
+    Record<
+      string,
+      {
+        passedAt: string | Date | null;
+        readingDone: boolean;
+        spellingDone: boolean;
+        activitiesJson?: string;
+      }
+    >
+  >({});
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    fetchMap().then((data) => {
+      if (data.error || !data.user) {
+        router.replace("/");
+        return;
+      }
+      if (data.user.role !== "student") {
+        router.replace("/desk");
+        return;
+      }
+      setUser(data.user);
+      setProgressByLesson(data.progressByLesson ?? {});
+      setReady(true);
+    });
+  }, [router]);
+
+  const stages = useMemo(() => buildIsland1Stages(progressByLesson), [progressByLesson]);
   const cleared = stages.filter((s) => s.state === "cleared").length;
   const current = stages.find((s) => s.state === "current");
 
+  if (!ready) {
+    return (
+      <Shell>
+        <p>Loading Coral Cove map…</p>
+      </Shell>
+    );
+  }
+
   return (
-    <Shell name={user.displayName} role={user.role} pearls={user.pearls}>
+    <Shell name={user?.displayName} role={user?.role} pearls={user?.pearls}>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm uppercase tracking-widest text-teal-800/70">Island 1</p>

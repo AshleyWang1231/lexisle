@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
+import { fetchMe, saveAvatar } from "@/lib/client-api";
 
 const COLORS = ["#e07a5f", "#1a7a8c", "#f2cc8f", "#2a9d8f", "#3d405b"];
 const SHAPES = ["shell", "fish", "lighthouse", "wave"];
@@ -19,21 +20,15 @@ export default function AvatarPage() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => {
-        setUser(d.user);
-        if (d.user?.avatarColor) setColor(d.user.avatarColor);
-        if (d.user?.avatarShape) setShape(d.user.avatarShape);
-      });
+    fetchMe().then((d) => {
+      setUser(d.user);
+      if (d.user?.avatarColor) setColor(d.user.avatarColor);
+      if (d.user?.avatarShape) setShape(d.user.avatarShape);
+    });
   }, []);
 
   async function save() {
-    const res = await fetch("/api/avatar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ avatarColor: color, avatarShape: shape }),
-    });
+    const res = await saveAvatar(color, shape);
     if (res.ok) setSaved(true);
   }
 

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
+import { fetchMe, fetchTeacherSummary } from "@/lib/client-api";
 
 type Row = {
   id: string;
@@ -24,13 +25,9 @@ export default function DeskPage() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((d) => setUser(d.user));
-    fetch("/api/teacher/summary")
-      .then(async (r) => {
-        const d = await r.json();
-        if (!r.ok) throw new Error(d.error || "Failed");
+    fetchMe().then((d) => setUser(d.user));
+    fetchTeacherSummary()
+      .then((d) => {
         setClassName(d.className);
         setStudents(d.students);
       })

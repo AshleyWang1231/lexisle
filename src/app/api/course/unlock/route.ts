@@ -22,5 +22,15 @@ export async function GET(req: Request) {
     unlocked,
     nextGame: lesson ? nextPlayableGame(lesson, activities) : null,
     cleared: !!by[lessonId]?.passedAt,
+    activities,
+    readingDone: !!by[lessonId]?.readingDone,
+    spellingDone: !!by[lessonId]?.spellingDone,
+    pearls: user.pearls,
+    user: {
+      id: user.id,
+      role: user.role,
+      displayName: user.displayName,
+      pearls: user.pearls,
+    },
   });
 }
