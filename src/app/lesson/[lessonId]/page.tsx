@@ -36,10 +36,10 @@ export default async function LessonPage({
   return (
     <Shell name={user.displayName} role={user.role} pearls={user.pearls}>
       <Link href="/map" className="text-sm text-teal-800 underline">
-        ← Coral Cove map
+        ← Tidechoir Cay map
       </Link>
       <p className="mt-3 text-sm uppercase tracking-widest text-teal-800/70">
-        Island 1 · Stage {lesson.order}
+        Island 6 · Stage {lesson.order}
       </p>
       <h1 className="font-display text-4xl text-teal-950">{lesson.title}</h1>
       <p className="mt-1 text-teal-900/75">

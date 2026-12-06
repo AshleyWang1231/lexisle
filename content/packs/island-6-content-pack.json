@@ -1,0 +1,328 @@
+{
+  "packId": "island-6-mvp",
+  "version": 1,
+  "island": {
+    "id": "island-6",
+    "slug": "tidechoir-cay",
+    "title": "Tidechoir Cay",
+    "order": 6,
+    "band": "vowel-teams"
+  },
+  "passRule": { "minScore": 8, "scale": 10 },
+  "lessons": [
+    {
+      "id": "i6-l01",
+      "slug": "ai-ay",
+      "title": "Vowel teams: ai & ay",
+      "order": 1,
+      "skillTags": ["vowel-team", "ai", "ay"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "ai-ay-card",
+            "title": "Rain by day",
+            "body": "ai and ay both sing /ā/. Use ai in the middle (rain, sail) and ay at the end (day, play)."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["ai", "ay"],
+        "words": ["rain", "sail", "wait", "day", "play", "tray", "mail", "clay"],
+        "phonemes": ["ā"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l02",
+      "slug": "ee-ea",
+      "title": "Vowel teams: ee & ea",
+      "order": 2,
+      "skillTags": ["vowel-team", "ee", "ea"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "ee-ea-card",
+            "title": "Tree by the sea",
+            "body": "ee and ea often sing long /ē/: tree, green, sea, beach. Listen for the same bright vowel."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["ee", "ea"],
+        "words": ["tree", "green", "sleep", "sea", "beach", "leaf", "feet", "dream"],
+        "phonemes": ["ē"]
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l03",
+      "slug": "oa-ow",
+      "title": "Vowel teams: oa & ow",
+      "order": 3,
+      "skillTags": ["vowel-team", "oa", "ow"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "oa-ow-card",
+            "title": "Boat in the snow",
+            "body": "oa and ow can sing long /ō/: boat, coat, snow, grow. (Later you'll meet ow as in cow — different choir.)"
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["oa", "ow"],
+        "words": ["boat", "coat", "road", "snow", "grow", "blow", "soap", "glow"],
+        "phonemes": ["ō"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l04",
+      "slug": "igh-ie",
+      "title": "Vowel teams: igh & ie",
+      "order": 4,
+      "skillTags": ["vowel-team", "igh", "ie"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "igh-ie-card",
+            "title": "Night pie light",
+            "body": "igh and ie often sing long /ī/: night, light, pie, tie. Spot the silent helpers in igh."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["igh", "ie"],
+        "words": ["night", "light", "right", "pie", "tie", "lie", "high", "bright"],
+        "phonemes": ["ī"]
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l05",
+      "slug": "oo-long-short",
+      "title": "Vowel team: oo",
+      "order": 5,
+      "skillTags": ["vowel-team", "oo"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "oo-card",
+            "title": "Moon or book?",
+            "body": "oo has two choir voices: long /ū/ as in moon and food, or short /ŭ/ as in book and look. Sort by sound."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["oo"],
+        "words": ["moon", "food", "boot", "book", "look", "good", "room", "hook"],
+        "phonemes": ["ū", "ŭ"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "flash-tide", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l06",
+      "slug": "ou-ow-diphthong",
+      "title": "Diphthongs: ou & ow",
+      "order": 6,
+      "skillTags": ["diphthong", "ou", "ow"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "ou-ow-card",
+            "title": "Cloud cow shout",
+            "body": "ou and ow can glide /ow/: cloud, shout, cow, how. Mouth starts round and opens wide."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["ou", "ow"],
+        "words": ["cloud", "shout", "found", "cow", "how", "down", "loud", "brown"],
+        "phonemes": ["ow"]
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l07",
+      "slug": "oi-oy",
+      "title": "Diphthongs: oi & oy",
+      "order": 7,
+      "skillTags": ["diphthong", "oi", "oy"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "oi-oy-card",
+            "title": "Coin for a boy",
+            "body": "oi and oy sing /oi/: coin, soil, boy, toy. Prefer oi in the middle, oy at the end."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["oi", "oy"],
+        "words": ["coin", "soil", "boil", "boy", "toy", "joy", "join", "point"],
+        "phonemes": ["oi"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l08",
+      "slug": "au-aw",
+      "title": "Vowel teams: au & aw",
+      "order": 8,
+      "skillTags": ["vowel-team", "au", "aw"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "au-aw-card",
+            "title": "Sauce and saw",
+            "body": "au and aw often sing /ô/: sauce, haul, saw, dawn. Feel the open, rounded vowel."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["au", "aw"],
+        "words": ["sauce", "haul", "pause", "saw", "dawn", "draw", "fault", "claw"],
+        "phonemes": ["ô"]
+      },
+      "games": [
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true },
+        { "templateId": "blend-wheel", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l09",
+      "slug": "tricky-words-6",
+      "title": "Tricky words set 6",
+      "order": 9,
+      "skillTags": ["tricky", "high-frequency"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "tricky6-card",
+            "title": "Cay helpers",
+            "body": "These high-frequency words bend the vowel-team rules — notice the odd bits and practice them."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": [],
+        "words": ["could", "would", "should", "people", "because", "friend", "again", "through"],
+        "phonemes": [],
+        "tricky": true
+      },
+      "games": [
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "spell-surge", "required": true },
+        { "templateId": "sound-fill", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l10",
+      "slug": "tidechoir-review",
+      "title": "Tidechoir Cay review",
+      "order": 10,
+      "skillTags": ["review", "vowel-team", "diphthong"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "i6-review-card",
+            "title": "Sing the whole cay",
+            "body": "Mix of vowel teams, diphthongs, and tricky words from Tidechoir Cay."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["ai", "ay", "ee", "ea", "oa", "ow", "igh", "oo", "oi", "oy"],
+        "words": ["rain", "tree", "boat", "night", "moon", "cloud", "coin", "could", "day", "snow"],
+        "phonemes": []
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    }
+  ],
+  "harborCheck": {
+    "readingItems": [
+      { "prompt": "Which word has the /ā/ team ai?", "choices": ["rain", "run", "ran"], "answer": "rain", "mapsToLesson": "i6-l01" },
+      { "prompt": "Blend /t/ /r/ /ē/", "choices": ["tree", "tray", "true"], "answer": "tree", "mapsToLesson": "i6-l02" },
+      { "prompt": "Which word has oa for /ō/?", "choices": ["boat", "boot", "bat"], "answer": "boat", "mapsToLesson": "i6-l03" },
+      { "prompt": "Find the word with igh", "choices": ["night", "nit", "neat"], "answer": "night", "mapsToLesson": "i6-l04" },
+      { "prompt": "Which word has the long oo sound?", "choices": ["moon", "book", "look"], "answer": "moon", "mapsToLesson": "i6-l05" },
+      { "prompt": "Which word glides /ow/?", "choices": ["cloud", "clad", "clod"], "answer": "cloud", "mapsToLesson": "i6-l06" },
+      { "prompt": "Which word ends with oy?", "choices": ["boy", "boil", "bay"], "answer": "boy", "mapsToLesson": "i6-l07" },
+      { "prompt": "Which is a tricky word?", "choices": ["could", "cloud", "coin"], "answer": "could", "mapsToLesson": "i6-l09" }
+    ],
+    "spellingItems": [
+      { "promptAudioHint": "rain", "answer": "rain", "mapsToLesson": "i6-l01" },
+      { "promptAudioHint": "tree", "answer": "tree", "mapsToLesson": "i6-l02" },
+      { "promptAudioHint": "boat", "answer": "boat", "mapsToLesson": "i6-l03" },
+      { "promptAudioHint": "night", "answer": "night", "mapsToLesson": "i6-l04" },
+      { "promptAudioHint": "moon", "answer": "moon", "mapsToLesson": "i6-l05" },
+      { "promptAudioHint": "cloud", "answer": "cloud", "mapsToLesson": "i6-l06" },
+      { "promptAudioHint": "coin", "answer": "coin", "mapsToLesson": "i6-l07" },
+      { "promptAudioHint": "could", "answer": "could", "mapsToLesson": "i6-l09" }
+    ],
+    "stopAfterErrors": 5,
+    "readingTargetCount": 5,
+    "spellingTargetCount": 5
+  },
+  "templates": [
+    "echo-shells",
+    "blend-wheel",
+    "flash-tide",
+    "sound-fill",
+    "spell-surge"
+  ]
+}

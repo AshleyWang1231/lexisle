@@ -54,13 +54,27 @@ export type ContentPack = {
   templates: string[];
 };
 
-let cached: ContentPack | null = null;
+/** This branch ships Island 6 (Tidechoir Cay). Island 1 pack remains on disk. */
+export const ACTIVE_ISLAND_ID = "island-6";
 
-export function getContentPack(): ContentPack {
-  if (cached) return cached;
-  const file = path.join(process.cwd(), "content/packs/island-1-content-pack.json");
-  cached = JSON.parse(readFileSync(file, "utf8")) as ContentPack;
-  return cached;
+const PACK_FILES: Record<string, string> = {
+  "island-1": "island-1-content-pack.json",
+  "island-6": "island-6-content-pack.json",
+};
+
+const cache = new Map<string, ContentPack>();
+
+export function getContentPack(islandId: string = ACTIVE_ISLAND_ID): ContentPack {
+  const hit = cache.get(islandId);
+  if (hit) return hit;
+  const fileName = PACK_FILES[islandId];
+  if (!fileName) {
+    throw new Error(`Unknown island pack: ${islandId}`);
+  }
+  const file = path.join(process.cwd(), "content/packs", fileName);
+  const pack = JSON.parse(readFileSync(file, "utf8")) as ContentPack;
+  cache.set(islandId, pack);
+  return pack;
 }
 
 export function getLesson(lessonId: string): LessonPack | undefined {
