@@ -37,8 +37,8 @@ export default function HomePage() {
         <h1 className="font-display text-6xl leading-none text-sand-50 md:text-7xl">LexIsle</h1>
         <p className="mt-2 font-display text-3xl text-sand-100/90">Tidechoir Cay</p>
         <p className="mt-4 max-w-xl text-lg text-sand-100/90">
-          Mid-phonics vowel teams → play each stage&apos;s games → clear (≥8/10) to unlock the next.
-          Home → Island map → Stage → Games.
+          Long vowels, patterns, soft c/g, suffixes → play each stage&apos;s games → clear (≥8/10) to unlock
+          the next. Home → Island map → Stage → Games.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <button
@@ -60,7 +60,7 @@ export default function HomePage() {
         </div>
         {error && <p className="mt-4 text-sand-50">{error}</p>}
         <p className="mt-8 text-sm text-sand-100/70">
-          Demo login — no password. Tidechoir Cay · vowel-teams band.
+          Demo login — no password. Tidechoir Cay · long-vowels-patterns-affixes band.
         </p>
       </div>
     </div>

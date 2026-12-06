@@ -58,7 +58,7 @@ export default async function MapPage() {
         <h2 className="font-display text-xl text-teal-950">Course path</h2>
         <p className="mt-1 text-sm text-teal-900/70">
           Clear each stage (all required games ≥ 8/10) to unlock the next. Original LexIsle sequence —
-          vowel teams → diphthongs → tricky words → review.
+          long vowels → patterns → soft c/g → suffixes → tricky words.
         </p>
         <ol className="mt-4 flex flex-wrap gap-2 text-sm">
           {stages.map((s) => (

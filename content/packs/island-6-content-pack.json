@@ -1,35 +1,35 @@
 {
   "packId": "island-6-mvp",
-  "version": 1,
+  "version": 2,
   "island": {
     "id": "island-6",
     "slug": "tidechoir-cay",
     "title": "Tidechoir Cay",
     "order": 6,
-    "band": "vowel-teams"
+    "band": "long-vowels-patterns-affixes"
   },
   "passRule": { "minScore": 8, "scale": 10 },
   "lessons": [
     {
       "id": "i6-l01",
-      "slug": "ai-ay",
-      "title": "Vowel teams: ai & ay",
+      "slug": "long-i",
+      "title": "Long I: i-e, igh, y, ie",
       "order": 1,
-      "skillTags": ["vowel-team", "ai", "ay"],
+      "skillTags": ["long-i", "i-e", "igh", "y", "ie"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "ai-ay-card",
-            "title": "Rain by day",
-            "body": "ai and ay both sing /ā/. Use ai in the middle (rain, sail) and ay at the end (day, play)."
+            "id": "long-i-card",
+            "title": "Four ways to say /ī/",
+            "body": "Long /ī/ can wear i-e (time), igh (night), y at the end (sky), or ie (pie). Spot which team is singing."
           }
         ]
       },
       "wordSet": {
-        "graphemes": ["ai", "ay"],
-        "words": ["rain", "sail", "wait", "day", "play", "tray", "mail", "clay"],
-        "phonemes": ["ā"]
+        "graphemes": ["i-e", "igh", "y", "ie"],
+        "words": ["time", "shine", "night", "light", "sky", "fly", "pie", "tie"],
+        "phonemes": ["ī"]
       },
       "games": [
         { "templateId": "echo-shells", "required": true },
@@ -40,24 +40,24 @@
     },
     {
       "id": "i6-l02",
-      "slug": "ee-ea",
-      "title": "Vowel teams: ee & ea",
+      "slug": "long-o",
+      "title": "Long O: o-e, oa, ow, oe",
       "order": 2,
-      "skillTags": ["vowel-team", "ee", "ea"],
+      "skillTags": ["long-o", "o-e", "oa", "ow", "oe"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "ee-ea-card",
-            "title": "Tree by the sea",
-            "body": "ee and ea often sing long /ē/: tree, green, sea, beach. Listen for the same bright vowel."
+            "id": "long-o-card",
+            "title": "Four ways to say /ō/",
+            "body": "Long /ō/ can be o-e (home), oa (boat), ow (snow), or oe (toe). Same sound, different spellings."
           }
         ]
       },
       "wordSet": {
-        "graphemes": ["ee", "ea"],
-        "words": ["tree", "green", "sleep", "sea", "beach", "leaf", "feet", "dream"],
-        "phonemes": ["ē"]
+        "graphemes": ["o-e", "oa", "ow", "oe"],
+        "words": ["home", "bone", "boat", "road", "snow", "grow", "toe", "foe"],
+        "phonemes": ["ō"]
       },
       "games": [
         { "templateId": "blend-wheel", "required": true },
@@ -68,24 +68,24 @@
     },
     {
       "id": "i6-l03",
-      "slug": "oa-ow",
-      "title": "Vowel teams: oa & ow",
+      "slug": "oo-long-u",
+      "title": "Long oo: u-e, oo, ew, ui, ue",
       "order": 3,
-      "skillTags": ["vowel-team", "oa", "ow"],
+      "skillTags": ["long-oo", "u-e", "oo", "ew", "ui", "ue"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "oa-ow-card",
-            "title": "Boat in the snow",
-            "body": "oa and ow can sing long /ō/: boat, coat, snow, grow. (Later you'll meet ow as in cow — different choir.)"
+            "id": "oo-u-card",
+            "title": "The /ū/ choir",
+            "body": "u-e, oo, ew, ui, and ue can all sing a long /ū/ or /oo/ sound: tune, moon, new, fruit, blue."
           }
         ]
       },
       "wordSet": {
-        "graphemes": ["oa", "ow"],
-        "words": ["boat", "coat", "road", "snow", "grow", "blow", "soap", "glow"],
-        "phonemes": ["ō"]
+        "graphemes": ["u-e", "oo", "ew", "ui", "ue"],
+        "words": ["tune", "flute", "moon", "food", "new", "grew", "fruit", "blue"],
+        "phonemes": ["ū", "oo"]
       },
       "games": [
         { "templateId": "echo-shells", "required": true },
@@ -96,24 +96,24 @@
     },
     {
       "id": "i6-l04",
-      "slug": "igh-ie",
-      "title": "Vowel teams: igh & ie",
+      "slug": "ie-ei",
+      "title": "ie and ei patterns",
       "order": 4,
-      "skillTags": ["vowel-team", "igh", "ie"],
+      "skillTags": ["ie", "ei", "vowel-pattern"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "igh-ie-card",
-            "title": "Night pie light",
-            "body": "igh and ie often sing long /ī/: night, light, pie, tie. Spot the silent helpers in igh."
+            "id": "ie-ei-card",
+            "title": "ie before, ei after c",
+            "body": "Many words use ie for /ē/ (field, chief). After c, expect ei (ceiling, receive). Practice both spellings."
           }
         ]
       },
       "wordSet": {
-        "graphemes": ["igh", "ie"],
-        "words": ["night", "light", "right", "pie", "tie", "lie", "high", "bright"],
-        "phonemes": ["ī"]
+        "graphemes": ["ie", "ei"],
+        "words": ["field", "chief", "thief", "brief", "ceiling", "receive", "deceive", "veil"],
+        "phonemes": ["ē"]
       },
       "games": [
         { "templateId": "blend-wheel", "required": true },
@@ -124,24 +124,24 @@
     },
     {
       "id": "i6-l05",
-      "slug": "oo-long-short",
-      "title": "Vowel team: oo",
+      "slug": "long-e",
+      "title": "Long E: ee, ea, ie, ei, ey",
       "order": 5,
-      "skillTags": ["vowel-team", "oo"],
+      "skillTags": ["long-e", "ee", "ea", "ie", "ei", "ey"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "oo-card",
-            "title": "Moon or book?",
-            "body": "oo has two choir voices: long /ū/ as in moon and food, or short /ŭ/ as in book and look. Sort by sound."
+            "id": "long-e-card",
+            "title": "Five ways to say /ē/",
+            "body": "Long /ē/ can be ee (tree), ea (sea), ie (field), ei (ceiling), or ey (key). Listen first, then choose the spelling."
           }
         ]
       },
       "wordSet": {
-        "graphemes": ["oo"],
-        "words": ["moon", "food", "boot", "book", "look", "good", "room", "hook"],
-        "phonemes": ["ū", "ŭ"]
+        "graphemes": ["ee", "ea", "ie", "ei", "ey"],
+        "words": ["tree", "green", "sea", "beach", "field", "chief", "key", "monkey"],
+        "phonemes": ["ē"]
       },
       "games": [
         { "templateId": "echo-shells", "required": true },
@@ -152,52 +152,52 @@
     },
     {
       "id": "i6-l06",
-      "slug": "ou-ow-diphthong",
-      "title": "Diphthongs: ou & ow",
+      "slug": "homophones",
+      "title": "Homophones",
       "order": 6,
-      "skillTags": ["diphthong", "ou", "ow"],
+      "skillTags": ["homophone", "spelling-choice"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "ou-ow-card",
-            "title": "Cloud cow shout",
-            "body": "ou and ow can glide /ow/: cloud, shout, cow, how. Mouth starts round and opens wide."
+            "id": "homophone-card",
+            "title": "Same sound, different spelling",
+            "body": "Homophones sound alike but mean different things: aloud / allowed, pair / pear, sea / see. Meaning picks the spelling."
           }
         ]
       },
       "wordSet": {
-        "graphemes": ["ou", "ow"],
-        "words": ["cloud", "shout", "found", "cow", "how", "down", "loud", "brown"],
-        "phonemes": ["ow"]
+        "graphemes": [],
+        "words": ["aloud", "allowed", "pair", "pear", "sea", "see", "flour", "flower"],
+        "phonemes": []
       },
       "games": [
-        { "templateId": "blend-wheel", "required": true },
         { "templateId": "flash-tide", "required": true },
         { "templateId": "sound-fill", "required": true },
-        { "templateId": "spell-surge", "required": true }
+        { "templateId": "spell-surge", "required": true },
+        { "templateId": "blend-wheel", "required": true }
       ]
     },
     {
       "id": "i6-l07",
-      "slug": "oi-oy",
-      "title": "Diphthongs: oi & oy",
+      "slug": "ir-ur",
+      "title": "r-controlled: ir & ur",
       "order": 7,
-      "skillTags": ["diphthong", "oi", "oy"],
+      "skillTags": ["r-controlled", "ir", "ur"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "oi-oy-card",
-            "title": "Coin for a boy",
-            "body": "oi and oy sing /oi/: coin, soil, boy, toy. Prefer oi in the middle, oy at the end."
+            "id": "ir-ur-card",
+            "title": "The /ûr/ murmur",
+            "body": "ir and ur often say /ûr/: bird, third, turn, nurse. Feel the r pull the vowel."
           }
         ]
       },
       "wordSet": {
-        "graphemes": ["oi", "oy"],
-        "words": ["coin", "soil", "boil", "boy", "toy", "joy", "join", "point"],
-        "phonemes": ["oi"]
+        "graphemes": ["ir", "ur"],
+        "words": ["bird", "third", "shirt", "stir", "turn", "nurse", "burn", "curl"],
+        "phonemes": ["ûr"]
       },
       "games": [
         { "templateId": "echo-shells", "required": true },
@@ -208,51 +208,79 @@
     },
     {
       "id": "i6-l08",
-      "slug": "au-aw",
-      "title": "Vowel teams: au & aw",
+      "slug": "soft-c-g",
+      "title": "Soft c and soft g",
       "order": 8,
-      "skillTags": ["vowel-team", "au", "aw"],
+      "skillTags": ["soft-c", "soft-g"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "au-aw-card",
-            "title": "Sauce and saw",
-            "body": "au and aw often sing /ô/: sauce, haul, saw, dawn. Feel the open, rounded vowel."
+            "id": "soft-cg-card",
+            "title": "e, i, or y softens",
+            "body": "c and g often go soft before e, i, or y: /s/ in city, /j/ in giant. Hard before a, o, u."
           }
         ]
       },
       "wordSet": {
-        "graphemes": ["au", "aw"],
-        "words": ["sauce", "haul", "pause", "saw", "dawn", "draw", "fault", "claw"],
-        "phonemes": ["ô"]
+        "graphemes": ["c", "g", "ce", "ci", "ge", "gi"],
+        "words": ["city", "cent", "circle", "gentle", "giant", "giraffe", "cage", "page"],
+        "phonemes": ["s", "j"]
       },
       "games": [
         { "templateId": "flash-tide", "required": true },
         { "templateId": "sound-fill", "required": true },
         { "templateId": "spell-surge", "required": true },
-        { "templateId": "blend-wheel", "required": true }
+        { "templateId": "echo-shells", "required": true }
       ]
     },
     {
       "id": "i6-l09",
-      "slug": "tricky-words-6",
-      "title": "Tricky words set 6",
+      "slug": "suffixes-set",
+      "title": "Suffixes: -ily -ity -ic -ical -ture -oon -eer -ous",
       "order": 9,
+      "skillTags": ["suffix", "morphology"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "suffix-card",
+            "title": "Endings that grow words",
+            "body": "Practice reading and spelling words that end with -ily, -ity, -ic, -ical, -ture, -oon, -eer, or -ous. Spot the base, then the ending."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["ily", "ity", "ic", "ical", "ture", "oon", "eer", "ous"],
+        "words": ["happily", "clarity", "magic", "musical", "picture", "balloon", "pioneer", "famous"],
+        "phonemes": []
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i6-l10",
+      "slug": "tricky-words-8",
+      "title": "Tricky words set",
+      "order": 10,
       "skillTags": ["tricky", "high-frequency"],
       "trackBits": ["reading", "spelling"],
       "strategy": {
         "cards": [
           {
-            "id": "tricky6-card",
-            "title": "Cay helpers",
-            "body": "These high-frequency words bend the vowel-team rules — notice the odd bits and practice them."
+            "id": "tricky8-card",
+            "title": "Cay keepers",
+            "body": "These high-frequency words break the simple rules — notice the odd bits (eau in beautiful, ie in piece) and practice them until they stick."
           }
         ]
       },
       "wordSet": {
         "graphemes": [],
-        "words": ["could", "would", "should", "people", "because", "friend", "again", "through"],
+        "words": ["beautiful", "believe", "breathe", "clothes", "friend", "heart", "piece", "shoe", "sure", "water"],
         "phonemes": [],
         "tricky": true
       },
@@ -262,57 +290,28 @@
         { "templateId": "spell-surge", "required": true },
         { "templateId": "sound-fill", "required": true }
       ]
-    },
-    {
-      "id": "i6-l10",
-      "slug": "tidechoir-review",
-      "title": "Tidechoir Cay review",
-      "order": 10,
-      "skillTags": ["review", "vowel-team", "diphthong"],
-      "trackBits": ["reading", "spelling"],
-      "strategy": {
-        "cards": [
-          {
-            "id": "i6-review-card",
-            "title": "Sing the whole cay",
-            "body": "Mix of vowel teams, diphthongs, and tricky words from Tidechoir Cay."
-          }
-        ]
-      },
-      "wordSet": {
-        "graphemes": ["ai", "ay", "ee", "ea", "oa", "ow", "igh", "oo", "oi", "oy"],
-        "words": ["rain", "tree", "boat", "night", "moon", "cloud", "coin", "could", "day", "snow"],
-        "phonemes": []
-      },
-      "games": [
-        { "templateId": "echo-shells", "required": true },
-        { "templateId": "blend-wheel", "required": true },
-        { "templateId": "flash-tide", "required": true },
-        { "templateId": "sound-fill", "required": true },
-        { "templateId": "spell-surge", "required": true }
-      ]
     }
   ],
   "harborCheck": {
     "readingItems": [
-      { "prompt": "Which word has the /ā/ team ai?", "choices": ["rain", "run", "ran"], "answer": "rain", "mapsToLesson": "i6-l01" },
-      { "prompt": "Blend /t/ /r/ /ē/", "choices": ["tree", "tray", "true"], "answer": "tree", "mapsToLesson": "i6-l02" },
-      { "prompt": "Which word has oa for /ō/?", "choices": ["boat", "boot", "bat"], "answer": "boat", "mapsToLesson": "i6-l03" },
-      { "prompt": "Find the word with igh", "choices": ["night", "nit", "neat"], "answer": "night", "mapsToLesson": "i6-l04" },
-      { "prompt": "Which word has the long oo sound?", "choices": ["moon", "book", "look"], "answer": "moon", "mapsToLesson": "i6-l05" },
-      { "prompt": "Which word glides /ow/?", "choices": ["cloud", "clad", "clod"], "answer": "cloud", "mapsToLesson": "i6-l06" },
-      { "prompt": "Which word ends with oy?", "choices": ["boy", "boil", "bay"], "answer": "boy", "mapsToLesson": "i6-l07" },
-      { "prompt": "Which is a tricky word?", "choices": ["could", "cloud", "coin"], "answer": "could", "mapsToLesson": "i6-l09" }
+      { "prompt": "Which word has igh for /ī/?", "choices": ["night", "note", "neat"], "answer": "night", "mapsToLesson": "i6-l01" },
+      { "prompt": "Which word has oa for /ō/?", "choices": ["boat", "boot", "bait"], "answer": "boat", "mapsToLesson": "i6-l02" },
+      { "prompt": "Which word has the /oo/ or /ū/ team?", "choices": ["moon", "man", "mine"], "answer": "moon", "mapsToLesson": "i6-l03" },
+      { "prompt": "Which word uses ie for /ē/?", "choices": ["field", "fold", "fed"], "answer": "field", "mapsToLesson": "i6-l04" },
+      { "prompt": "Which word ends with ey for /ē/?", "choices": ["key", "kit", "kite"], "answer": "key", "mapsToLesson": "i6-l05" },
+      { "prompt": "Which spelling means 'out loud'?", "choices": ["aloud", "allowed", "alod"], "answer": "aloud", "mapsToLesson": "i6-l06" },
+      { "prompt": "Which word has ir for /ûr/?", "choices": ["bird", "bard", "bored"], "answer": "bird", "mapsToLesson": "i6-l07" },
+      { "prompt": "Which word has soft c (/s/)?", "choices": ["city", "cat", "cup"], "answer": "city", "mapsToLesson": "i6-l08" }
     ],
     "spellingItems": [
-      { "promptAudioHint": "rain", "answer": "rain", "mapsToLesson": "i6-l01" },
-      { "promptAudioHint": "tree", "answer": "tree", "mapsToLesson": "i6-l02" },
-      { "promptAudioHint": "boat", "answer": "boat", "mapsToLesson": "i6-l03" },
-      { "promptAudioHint": "night", "answer": "night", "mapsToLesson": "i6-l04" },
-      { "promptAudioHint": "moon", "answer": "moon", "mapsToLesson": "i6-l05" },
-      { "promptAudioHint": "cloud", "answer": "cloud", "mapsToLesson": "i6-l06" },
-      { "promptAudioHint": "coin", "answer": "coin", "mapsToLesson": "i6-l07" },
-      { "promptAudioHint": "could", "answer": "could", "mapsToLesson": "i6-l09" }
+      { "promptAudioHint": "night", "answer": "night", "mapsToLesson": "i6-l01" },
+      { "promptAudioHint": "boat", "answer": "boat", "mapsToLesson": "i6-l02" },
+      { "promptAudioHint": "fruit", "answer": "fruit", "mapsToLesson": "i6-l03" },
+      { "promptAudioHint": "field", "answer": "field", "mapsToLesson": "i6-l04" },
+      { "promptAudioHint": "green", "answer": "green", "mapsToLesson": "i6-l05" },
+      { "promptAudioHint": "pair", "answer": "pair", "mapsToLesson": "i6-l06" },
+      { "promptAudioHint": "turn", "answer": "turn", "mapsToLesson": "i6-l07" },
+      { "promptAudioHint": "friend", "answer": "friend", "mapsToLesson": "i6-l10" }
     ],
     "stopAfterErrors": 5,
     "readingTargetCount": 5,
