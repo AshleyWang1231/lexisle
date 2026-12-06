@@ -2,6 +2,7 @@ import { prisma } from "./db";
 import {
   getContentPack,
   getLesson,
+  getPackForLesson,
   READING_TEMPLATES,
   SPELLING_TEMPLATES,
 } from "./content";
@@ -94,7 +95,9 @@ export async function recordActivityAttempt(opts: {
   source?: string;
 }) {
   const maxScore = opts.maxScore ?? 10;
-  const pack = getContentPack();
+  const pack =
+    (opts.lessonId ? getPackForLesson(opts.lessonId) : undefined) ??
+    getContentPack();
   const passed = opts.score >= pack.passRule.minScore;
 
   await prisma.activityAttempt.create({
@@ -202,8 +205,12 @@ export async function recordActivityAttempt(opts: {
 export async function assignTargetsFromErrors(
   studentId: string,
   errors: { mapsToLesson: string; track: string }[],
+  islandKey = "island-1",
 ) {
-  const pack = getContentPack();
+  const firstLesson = errors[0]?.mapsToLesson;
+  const pack =
+    (firstLesson ? getPackForLesson(firstLesson) : undefined) ??
+    getContentPack(islandKey);
   const reading: string[] = [];
   const spelling: string[] = [];
   for (const e of errors) {

@@ -36,8 +36,8 @@ export default function HomePage() {
         <p className="mb-2 text-sm uppercase tracking-[0.25em] text-sand-100/80">Structured literacy</p>
         <h1 className="font-display text-6xl leading-none text-sand-50 md:text-7xl">LexIsle</h1>
         <p className="mt-4 max-w-xl text-lg text-sand-100/90">
-          Harbor Check, Coral Cove lessons, and reading–spelling games — original adventures for young
-          readers.
+          Harbor Check, Coral Cove & Shimmer Shoals, and reading–spelling games — original adventures
+          for young readers.
         </p>
         <div className="mt-10 flex flex-wrap gap-4">
           <button

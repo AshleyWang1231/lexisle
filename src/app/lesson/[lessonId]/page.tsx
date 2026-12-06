@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Shell } from "@/components/ui/Shell";
 import { getSessionUser } from "@/lib/auth";
-import { getLesson, TEMPLATE_TITLES } from "@/lib/content";
+import { getLesson, getPackForLesson, TEMPLATE_TITLES } from "@/lib/content";
 import { prisma } from "@/lib/db";
 
 export default async function LessonPage({
@@ -15,6 +15,7 @@ export default async function LessonPage({
   const { lessonId } = await params;
   const lesson = getLesson(lessonId);
   if (!lesson) notFound();
+  const pack = getPackForLesson(lessonId);
 
   const progress = await prisma.lessonProgress.findUnique({
     where: { studentId_lessonId: { studentId: user.id, lessonId } },
@@ -24,10 +25,12 @@ export default async function LessonPage({
     { score: number; passed: boolean }
   >;
 
+  const mapHref = pack ? `/map/${pack.island.id}` : "/map";
+
   return (
     <Shell name={user.displayName} role={user.role} pearls={user.pearls}>
-      <Link href="/map" className="text-sm text-teal-800 underline">
-        ← Back to map
+      <Link href={mapHref} className="text-sm text-teal-800 underline">
+        ← Back to {pack?.island.title ?? "map"}
       </Link>
       <h1 className="mt-3 font-display text-4xl text-teal-950">{lesson.title}</h1>
 

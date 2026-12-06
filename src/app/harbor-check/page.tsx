@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
 
 type PackLite = {
+  island?: { id: string; title: string };
   harborCheck: {
     readingItems: { prompt: string; choices: string[]; answer: string; mapsToLesson: string }[];
     spellingItems: { promptAudioHint: string; answer: string; mapsToLesson: string }[];
@@ -12,7 +14,9 @@ type PackLite = {
   };
 };
 
-export default function HarborCheckPage() {
+function HarborCheckInner() {
+  const searchParams = useSearchParams();
+  const islandId = searchParams.get("island") ?? "island-1";
   const [pack, setPack] = useState<PackLite | null>(null);
   const [user, setUser] = useState<{ displayName?: string; role?: string; pearls?: number } | null>(null);
   const [track, setTrack] = useState<"reading" | "spelling">("reading");
@@ -28,14 +32,21 @@ export default function HarborCheckPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetch("/api/content")
+    setPack(null);
+    setTrack("reading");
+    setIndex(0);
+    setErrors(0);
+    setResults([]);
+    setDone(null);
+    setInput("");
+    fetch(`/api/content?island=${encodeURIComponent(islandId)}`)
       .then((r) => r.json())
       .then(setPack)
       .catch(() => setPack(null));
     fetch("/api/auth/me")
       .then((r) => r.json())
       .then((d) => setUser(d.user));
-  }, []);
+  }, [islandId]);
 
   const items = useMemo(() => {
     if (!pack) return [];
@@ -51,7 +62,7 @@ export default function HarborCheckPage() {
     const res = await fetch("/api/harbor/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ track, results: nextResults }),
+      body: JSON.stringify({ track, results: nextResults, islandId }),
     });
     const data = await res.json();
     setBusy(false);
@@ -106,8 +117,8 @@ export default function HarborCheckPage() {
     <Shell name={user?.displayName} role={user?.role} pearls={user?.pearls}>
       <h1 className="font-display text-4xl text-teal-950">Harbor Check</h1>
       <p className="mt-2 text-teal-900/80">
-        Placement for reading & spelling. Stops after {pack.harborCheck.stopAfterErrors} errors per
-        track.
+        {pack.island?.title ?? "Island"} placement for reading & spelling. Stops after{" "}
+        {pack.harborCheck.stopAfterErrors} errors per track.
       </p>
 
       {done ? (
@@ -120,7 +131,10 @@ export default function HarborCheckPage() {
               Continue to spelling
             </button>
           ) : (
-            <Link href="/map" className="btn-primary inline-block">
+            <Link
+              href={pack.island?.id ? `/map/${pack.island.id}` : "/map"}
+              className="btn-primary inline-block"
+            >
               See my targets on the map
             </Link>
           )}
@@ -171,5 +185,19 @@ export default function HarborCheckPage() {
         </div>
       ) : null}
     </Shell>
+  );
+}
+
+export default function HarborCheckPage() {
+  return (
+    <Suspense
+      fallback={
+        <Shell>
+          <p>Loading Harbor Check…</p>
+        </Shell>
+      }
+    >
+      <HarborCheckInner />
+    </Suspense>
   );
 }

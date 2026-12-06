@@ -1,6 +1,6 @@
 # LexIsle
 
-Original-IP structured literacy MVP: Harbor Check → Coral Cove lessons → Phaser games → Pearls → Teacher Desk → SM-2 Pearl Practice.
+Original-IP structured literacy MVP: Harbor Check → Coral Cove & Shimmer Shoals → Phaser games → Pearls → Teacher Desk → SM-2 Pearl Practice.
 
 ## Quick start
 
@@ -23,7 +23,10 @@ Next.js App Router · TypeScript · Tailwind · Prisma + SQLite · Phaser 3
 
 ## Content
 
-Island 1 pack: `content/packs/island-1-content-pack.json` (10 lessons + Harbor Check items).
+- Island 1 (Coral Cove): `content/packs/island-1-content-pack.json` — early letter sounds / CVC
+- Island 2 (Shimmer Shoals): `content/packs/island-2-content-pack.json` — digraphs & blends
+
+Open Island 2: sign in as student → **LexIsle map** → **Shimmer Shoals** (unlocks after Harbor Check or any Coral Cove lesson pass) → `/map/island-2`.
 
 ## IP
 

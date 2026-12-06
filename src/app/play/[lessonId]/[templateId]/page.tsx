@@ -30,9 +30,13 @@ export default function PlayPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    fetch("/api/content")
+    fetch(`/api/content?lesson=${encodeURIComponent(params.lessonId)}`)
       .then((r) => r.json())
       .then((pack) => {
+        if (pack.error) {
+          setLesson(null);
+          return;
+        }
         const found = pack.lessons.find((l: Lesson) => l.id === params.lessonId);
         setLesson(found ?? null);
       });

@@ -12,10 +12,14 @@ export async function POST(req: Request) {
 
   const body = await req.json();
   const track = body.track === "spelling" ? "spelling" : "reading";
+  const islandKey =
+    typeof body.islandId === "string" && body.islandId
+      ? body.islandId
+      : "island-1";
   const results: { answer: string; correct: boolean; mapsToLesson: string; prompt?: string }[] =
     body.results ?? [];
 
-  const pack = getContentPack();
+  const pack = getContentPack(islandKey);
   const score = results.filter((r) => r.correct).length;
   const errors = results.filter((r) => !r.correct);
   const maxScore =
@@ -74,7 +78,7 @@ export async function POST(req: Request) {
         }
       }
     }
-    targets = await assignTargetsFromErrors(user.id, allErrors);
+    targets = await assignTargetsFromErrors(user.id, allErrors, islandKey);
   }
 
   return NextResponse.json({
@@ -84,5 +88,6 @@ export async function POST(req: Request) {
     errors: errors.length,
     targets,
     bothComplete: !!(readingDone && spellingDone),
+    islandId: pack.island.id,
   });
 }

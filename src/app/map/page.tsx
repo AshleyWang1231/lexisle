@@ -2,18 +2,15 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Shell } from "@/components/ui/Shell";
 import { getSessionUser } from "@/lib/auth";
-import { getContentPack } from "@/lib/content";
+import { getAllPacks } from "@/lib/content";
 import { prisma } from "@/lib/db";
 
-export default async function MapPage() {
+export default async function WorldMapPage() {
   const user = await getSessionUser();
   if (!user) redirect("/");
   if (user.role !== "student") redirect("/desk");
 
-  const pack = getContentPack();
-  const targets = await prisma.target.findMany({
-    where: { studentId: user.id, status: "active" },
-  });
+  const packs = getAllPacks();
   const progress = await prisma.lessonProgress.findMany({
     where: { studentId: user.id },
   });
@@ -24,92 +21,89 @@ export default async function MapPage() {
     where: { studentId: user.id, dueAt: { lte: new Date() } },
   });
 
-  const targetLessonIds = new Set(targets.map((t) => t.lessonId));
-  const progressByLesson = Object.fromEntries(progress.map((p) => [p.lessonId, p]));
+  const passedLessonIds = new Set(
+    progress.filter((p) => p.passedAt).map((p) => p.lessonId),
+  );
+
+  // Island 2 unlocks after Harbor Check or any Island 1 lesson passed
+  const island1 = packs.find((p) => p.island.id === "island-1");
+  const island1Passed =
+    island1?.lessons.some((l) => passedLessonIds.has(l.id)) ?? false;
+  const island2Unlocked = challenges > 0 || island1Passed;
 
   return (
     <Shell name={user.displayName} role={user.role} pearls={user.pearls}>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-4xl text-teal-950">{pack.island.title}</h1>
-          <p className="mt-1 text-teal-900/80">Island 1 · {pack.island.band}</p>
+          <h1 className="font-display text-4xl text-teal-950">LexIsle map</h1>
+          <p className="mt-1 text-teal-900/80">Choose an island · digraphs open after Harbor Check</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          {challenges < 2 && (
-            <Link href="/harbor-check" className="btn-primary">
-              Take Harbor Check
-            </Link>
-          )}
+          <Link href="/harbor-check" className="btn-primary">
+            Harbor Check
+          </Link>
           <Link href="/practice" className="btn-secondary">
             Pearl Practice {due > 0 ? `(${due} due)` : ""}
           </Link>
         </div>
       </div>
 
-      {targets.length > 0 ? (
-        <section className="card-panel mb-8">
-          <h2 className="font-display text-xl text-teal-950">My targets</h2>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {targets.map((t) => {
-              const lesson = pack.lessons.find((l) => l.id === t.lessonId);
-              return (
-                <li key={`${t.lessonId}-${t.track}`}>
-                  <Link
-                    href={`/lesson/${t.lessonId}`}
-                    className={`inline-block rounded-full px-3 py-1 text-sm ${
-                      t.track === "reading"
-                        ? "bg-sky-100 text-sky-900"
-                        : "bg-pink-100 text-pink-900"
-                    }`}
-                  >
-                    {lesson?.title ?? t.lessonId} · {t.track}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ) : (
-        <section className="card-panel mb-8">
-          <p>
-            No targets yet.{" "}
-            <Link href="/harbor-check" className="underline">
-              Complete Harbor Check
-            </Link>{" "}
-            to unlock your path — or open any lesson below in free play.
-          </p>
-        </section>
-      )}
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        {pack.lessons.map((lesson) => {
-          const p = progressByLesson[lesson.id];
-          const isTarget = targetLessonIds.has(lesson.id);
+      <div className="grid gap-6 md:grid-cols-2">
+        {packs.map((pack) => {
+          const locked =
+            pack.island.id === "island-2" && !island2Unlocked;
+          const passedCount = pack.lessons.filter((l) =>
+            passedLessonIds.has(l.id),
+          ).length;
           return (
-            <Link
-              key={lesson.id}
-              href={`/lesson/${lesson.id}`}
-              className={`card-panel transition hover:-translate-y-0.5 hover:border-teal-700/40 ${
-                isTarget ? "ring-2 ring-coral-600/40" : ""
+            <div
+              key={pack.island.id}
+              className={`card-panel relative overflow-hidden ${
+                locked ? "opacity-70" : ""
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display text-xl text-teal-950">
-                  {lesson.order}. {lesson.title}
-                </h3>
-                {p?.passedAt ? (
-                  <span className="text-sm text-teal-700">Passed</span>
-                ) : isTarget ? (
-                  <span className="text-sm text-coral-700">Target</span>
-                ) : null}
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute inset-0 ${
+                  pack.island.id === "island-2"
+                    ? "bg-[radial-gradient(circle_at_70%_20%,#7ec8c066,transparent_50%),linear-gradient(135deg,#0f5c6e22,#2a9d8f33)]"
+                    : "bg-[radial-gradient(circle_at_30%_80%,#f2cc8f55,transparent_45%),linear-gradient(135deg,#1a7a8c22,#0b3d4a18)]"
+                }`}
+              />
+              <div className="relative">
+                <p className="text-sm uppercase tracking-widest text-teal-800/70">
+                  Island {pack.island.order}
+                </p>
+                <h2 className="mt-1 font-display text-3xl text-teal-950">
+                  {pack.island.title}
+                </h2>
+                <p className="mt-2 text-teal-900/80">{pack.island.band}</p>
+                <p className="mt-3 text-sm text-teal-900/70">
+                  {passedCount}/{pack.lessons.length} lessons passed ·{" "}
+                  {pack.lessons.length} stages
+                </p>
+                {locked ? (
+                  <p className="mt-4 text-sm text-coral-800">
+                    Locked — finish Harbor Check or pass a Coral Cove lesson to sail here.
+                  </p>
+                ) : (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    <Link
+                      href={`/map/${pack.island.id}`}
+                      className="btn-primary"
+                    >
+                      Open island
+                    </Link>
+                    <Link
+                      href={`/harbor-check?island=${pack.island.id}`}
+                      className="btn-secondary"
+                    >
+                      Island Harbor Check
+                    </Link>
+                  </div>
+                )}
               </div>
-              <p className="mt-2 text-sm text-teal-900/70">
-                {lesson.games.map((g) => g.templateId).join(" · ")}
-              </p>
-              <p className="mt-2 text-xs text-teal-900/60">
-                Reading {p?.readingDone ? "✓" : "○"} · Spelling {p?.spellingDone ? "✓" : "○"}
-              </p>
-            </Link>
+            </div>
           );
         })}
       </div>
