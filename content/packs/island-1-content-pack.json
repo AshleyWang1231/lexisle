@@ -1,0 +1,328 @@
+{
+  "packId": "island-1-mvp",
+  "version": 1,
+  "island": {
+    "id": "island-1",
+    "slug": "coral-cove",
+    "title": "Coral Cove",
+    "order": 1,
+    "band": "early-letter-sounds"
+  },
+  "passRule": { "minScore": 8, "scale": 10 },
+  "lessons": [
+    {
+      "id": "i1-l01",
+      "slug": "s-a-t-p",
+      "title": "Sounds: s, a, t, p",
+      "order": 1,
+      "skillTags": ["phoneme", "letter-sound"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "satp-card",
+            "title": "Four starter sounds",
+            "body": "Say each sound cleanly: /s/ /a/ /t/ /p/. Point to the letter as you say it."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["s", "a", "t", "p"],
+        "words": ["sat", "pat", "tap", "sap", "at", "as"],
+        "phonemes": ["s", "a", "t", "p"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l02",
+      "slug": "i-n-m-d",
+      "title": "Sounds: i, n, m, d",
+      "order": 2,
+      "skillTags": ["phoneme", "letter-sound"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "inmd-card",
+            "title": "Add four more",
+            "body": "New sounds: /i/ /n/ /m/ /d/. Blend them with the ones you know."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["i", "n", "m", "d"],
+        "words": ["pin", "map", "tin", "dip", "man", "sit", "dim", "nap"],
+        "phonemes": ["i", "n", "m", "d"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l03",
+      "slug": "g-o-c-k",
+      "title": "Sounds: g, o, c, k",
+      "order": 3,
+      "skillTags": ["phoneme", "cvc"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "gock-card",
+            "title": "Hard sounds",
+            "body": "/g/ /o/ /c/ /k/ — keep /c/ hard like in cat for now."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["g", "o", "c", "k"],
+        "words": ["dog", "cat", "cog", "kit", "got", "cap", "kid", "mop"],
+        "phonemes": ["g", "o", "c", "k"]
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l04",
+      "slug": "e-u-r-h",
+      "title": "Sounds: e, u, r, h",
+      "order": 4,
+      "skillTags": ["phoneme", "cvc"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "eurh-card",
+            "title": "Short vowels grow",
+            "body": "Meet short /e/ and /u/, plus /r/ and /h/."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["e", "u", "r", "h"],
+        "words": ["hen", "run", "hat", "red", "hut", "pet", "rug", "hip"],
+        "phonemes": ["e", "u", "r", "h"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l05",
+      "slug": "b-f-l",
+      "title": "Sounds: b, f, l",
+      "order": 5,
+      "skillTags": ["phoneme", "cvc"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "bfl-card",
+            "title": "Lip and tip sounds",
+            "body": "/b/ /f/ /l/ — feel where your mouth moves."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["b", "f", "l"],
+        "words": ["bat", "fan", "lid", "big", "fog", "lap", "bus", "fit"],
+        "phonemes": ["b", "f", "l"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l06",
+      "slug": "j-v-w-x",
+      "title": "Sounds: j, v, w, x",
+      "order": 6,
+      "skillTags": ["phoneme", "cvc"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "jvwx-card",
+            "title": "Trickier friends",
+            "body": "/x/ often sounds like /ks/ at the end of a word (fox)."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["j", "v", "w", "x"],
+        "words": ["jam", "van", "wet", "fox", "jet", "vet", "win", "box"],
+        "phonemes": ["j", "v", "w", "x"]
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l07",
+      "slug": "y-z-qu",
+      "title": "Sounds: y, z, qu",
+      "order": 7,
+      "skillTags": ["phoneme", "digraph-lite"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "yzqu-card",
+            "title": "q needs u",
+            "body": "In English, q almost always travels with u: /kw/ as in quiz."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["y", "z", "qu"],
+        "words": ["yes", "zip", "quiz", "yap", "zap", "quit", "yet", "buzz"],
+        "phonemes": ["y", "z", "kw"]
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l08",
+      "slug": "cvc-blend",
+      "title": "CVC blending practice",
+      "order": 8,
+      "skillTags": ["cvc", "blending"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "cvc-card",
+            "title": "Stretch then snap",
+            "body": "Say each sound, then snap them into the whole word: /c/ /a/ /t/ → cat."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["a", "e", "i", "o", "u"],
+        "words": ["cat", "dog", "sun", "pen", "mug", "lip", "hop", "red", "bag", "fin"],
+        "phonemes": []
+      },
+      "games": [
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l09",
+      "slug": "tricky-words-1",
+      "title": "Tricky words set 1",
+      "order": 9,
+      "skillTags": ["tricky", "high-frequency"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "tricky1-card",
+            "title": "Sight helpers",
+            "body": "These words break the simple rules — learn them by pattern and practice."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": [],
+        "words": ["the", "a", "I", "to", "of", "was", "you", "said"],
+        "phonemes": [],
+        "tricky": true
+      },
+      "games": [
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "spell-surge", "required": true },
+        { "templateId": "sound-fill", "required": true }
+      ]
+    },
+    {
+      "id": "i1-l10",
+      "slug": "harbor-review",
+      "title": "Coral Cove review",
+      "order": 10,
+      "skillTags": ["review", "cvc"],
+      "trackBits": ["reading", "spelling"],
+      "strategy": {
+        "cards": [
+          {
+            "id": "review-card",
+            "title": "Show what you know",
+            "body": "Mix of letter sounds, CVC words, and tricky words from this island."
+          }
+        ]
+      },
+      "wordSet": {
+        "graphemes": ["s", "a", "t", "p", "i", "n", "m", "d"],
+        "words": ["sat", "map", "dog", "hen", "fox", "quiz", "the", "said", "cat", "run"],
+        "phonemes": []
+      },
+      "games": [
+        { "templateId": "echo-shells", "required": true },
+        { "templateId": "blend-wheel", "required": true },
+        { "templateId": "flash-tide", "required": true },
+        { "templateId": "sound-fill", "required": true },
+        { "templateId": "spell-surge", "required": true }
+      ]
+    }
+  ],
+  "harborCheck": {
+    "readingItems": [
+      { "prompt": "Which word matches the picture cue: a pet that meows?", "choices": ["cat", "cog", "cap"], "answer": "cat", "mapsToLesson": "i1-l03" },
+      { "prompt": "Blend /s/ /a/ /t/", "choices": ["sat", "sap", "pat"], "answer": "sat", "mapsToLesson": "i1-l01" },
+      { "prompt": "Which word starts with /m/?", "choices": ["map", "tap", "nap"], "answer": "map", "mapsToLesson": "i1-l02" },
+      { "prompt": "Find the word: hen", "choices": ["hen", "hut", "hip"], "answer": "hen", "mapsToLesson": "i1-l04" },
+      { "prompt": "Which is a tricky word?", "choices": ["the", "cat", "dog"], "answer": "the", "mapsToLesson": "i1-l09" },
+      { "prompt": "Blend /f/ /o/ /x/", "choices": ["fox", "box", "fog"], "answer": "fox", "mapsToLesson": "i1-l06" },
+      { "prompt": "Which word has /kw/?", "choices": ["quiz", "zip", "yes"], "answer": "quiz", "mapsToLesson": "i1-l07" },
+      { "prompt": "Find: bag", "choices": ["bag", "big", "bus"], "answer": "bag", "mapsToLesson": "i1-l05" }
+    ],
+    "spellingItems": [
+      { "promptAudioHint": "sat", "answer": "sat", "mapsToLesson": "i1-l01" },
+      { "promptAudioHint": "pin", "answer": "pin", "mapsToLesson": "i1-l02" },
+      { "promptAudioHint": "dog", "answer": "dog", "mapsToLesson": "i1-l03" },
+      { "promptAudioHint": "run", "answer": "run", "mapsToLesson": "i1-l04" },
+      { "promptAudioHint": "the", "answer": "the", "mapsToLesson": "i1-l09" },
+      { "promptAudioHint": "fox", "answer": "fox", "mapsToLesson": "i1-l06" },
+      { "promptAudioHint": "fan", "answer": "fan", "mapsToLesson": "i1-l05" },
+      { "promptAudioHint": "said", "answer": "said", "mapsToLesson": "i1-l09" }
+    ],
+    "stopAfterErrors": 5,
+    "readingTargetCount": 5,
+    "spellingTargetCount": 5
+  },
+  "templates": [
+    "echo-shells",
+    "blend-wheel",
+    "flash-tide",
+    "sound-fill",
+    "spell-surge"
+  ]
+}

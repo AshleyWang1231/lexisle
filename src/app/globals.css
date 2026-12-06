@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --teal-950: #062a33;
+  --teal-900: #0b3d4a;
+  --teal-700: #1a7a8c;
+  --sand-50: #f7f3ea;
+  --sand-100: #efe6d4;
+  --coral-600: #d65a3a;
+  --coral-700: #c44b2e;
+  --pearl: #f2cc8f;
+  --background: #e8f4f2;
+  --foreground: #062a33;
+}
+
+body {
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, #7ec8c0 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, #f2cc8f55 0%, transparent 45%),
+    linear-gradient(180deg, #d7efe9 0%, var(--background) 40%, #cfe4de 100%);
+  min-height: 100vh;
+}
+
+@layer components {
+  .btn-primary {
+    @apply rounded-xl bg-teal-800 px-4 py-2 font-semibold text-sand-50 transition hover:bg-teal-700;
+  }
+  .btn-secondary {
+    @apply rounded-xl border border-teal-800/30 bg-white/70 px-4 py-2 font-medium text-teal-950 hover:bg-white;
+  }
+  .btn-choice {
+    @apply min-w-[4.5rem] rounded-xl border-2 border-teal-800/20 bg-sand-50 px-4 py-3 text-lg font-semibold text-teal-950 shadow-sm transition hover:border-teal-700 hover:bg-white;
+  }
+  .input {
+    @apply rounded-xl border border-teal-900/20 bg-white px-3 py-2 text-teal-950 outline-none ring-teal-700 focus:ring-2;
+  }
+  .card-panel {
+    @apply rounded-2xl border border-teal-900/10 bg-white/75 p-5 shadow-sm backdrop-blur;
+  }
+}

@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  role         String // student | teacher | parent
+  displayName  String?
+  avatarColor  String   @default("#1a7a8c")
+  avatarShape  String   @default("shell")
+  pearls       Int      @default(0)
+  minutesSpent Int      @default(0)
+  createdAt    DateTime @default(now())
+
+  classId String?
+  class   Class?  @relation(fields: [classId], references: [id])
+
+  challengeAttempts ChallengeAttempt[]
+  targets           Target[]
+  lessonProgress    LessonProgress[]
+  activityAttempts  ActivityAttempt[]
+  srsCards          SrsCard[]
+  wordLists         WordList[]
+}
+
+model Class {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  students  User[]
+  wordLists WordList[]
+}
+
+model ChallengeAttempt {
+  id           String   @id @default(cuid())
+  studentId    String
+  student      User     @relation(fields: [studentId], references: [id])
+  track        String // reading | spelling
+  score        Int
+  maxScore     Int
+  errors       Int
+  isBaseline   Boolean  @default(false)
+  itemResults  String // JSON
+  createdAt    DateTime @default(now())
+}
+
+model Target {
+  id        String   @id @default(cuid())
+  studentId String
+  student   User     @relation(fields: [studentId], references: [id])
+  lessonId  String
+  track     String // reading | spelling
+  status    String   @default("active") // active | cleared
+  createdAt DateTime @default(now())
+
+  @@unique([studentId, lessonId, track])
+}
+
+model LessonProgress {
+  id            String    @id @default(cuid())
+  studentId     String
+  student       User      @relation(fields: [studentId], references: [id])
+  lessonId      String
+  readingDone   Boolean   @default(false)
+  spellingDone  Boolean   @default(false)
+  passedAt      DateTime?
+  activitiesJson String   @default("{}") // { templateId: { score, passed } }
+
+  @@unique([studentId, lessonId])
+}
+
+model ActivityAttempt {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     User     @relation(fields: [studentId], references: [id])
+  lessonId    String?
+  templateId  String
+  score       Int
+  maxScore    Int      @default(10)
+  durationSec Int      @default(0)
+  itemResults String // JSON
+  source      String   @default("lesson") // lesson | practice | harbor
+  createdAt   DateTime @default(now())
+}
+
+model SrsCard {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     User     @relation(fields: [studentId], references: [id])
+  orthography String
+  skillTag    String   @default("both") // reading | spelling | both
+  source      String   @default("lesson") // lesson | import | harbor
+  sourceRef   String?
+  repetitions Int      @default(0)
+  easeFactor  Float    @default(2.5)
+  intervalDays Int     @default(0)
+  dueAt       DateTime @default(now())
+  lapses      Int      @default(0)
+  state       String   @default("new")
+  updatedAt   DateTime @updatedAt
+
+  @@unique([studentId, orthography, skillTag])
+  @@index([studentId, dueAt])
+}
+
+model WordList {
+  id        String   @id @default(cuid())
+  name      String
+  classId   String?
+  class     Class?   @relation(fields: [classId], references: [id])
+  ownerId   String?
+  owner     User?    @relation(fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+  items     WordListItem[]
+}
+
+model WordListItem {
+  id         String   @id @default(cuid())
+  listId     String
+  list       WordList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  word       String
+  definition String?
+  pattern    String?
+  skill      String   @default("both")
+  tags       String?
+}
