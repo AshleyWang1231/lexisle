@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
-import { fetchUnlock } from "@/lib/client-api";
+import { fetchUnlock, go } from "@/lib/client-api";
 import {
   TEMPLATE_TITLES,
   getLesson,
+  getPackForLesson,
   READING_TEMPLATES,
   SPELLING_TEMPLATES,
 } from "@/lib/content";
@@ -17,7 +18,6 @@ type UserLite = { displayName?: string | null; role?: string; pearls?: number };
 
 export default function LessonPage() {
   const params = useParams<{ lessonId: string }>();
-  const router = useRouter();
   const lesson = getLesson(params.lessonId);
   const [user, setUser] = useState<UserLite | null>(null);
   const [activities, setActivities] = useState<
@@ -26,14 +26,16 @@ export default function LessonPage() {
   const [cleared, setCleared] = useState(false);
   const [ready, setReady] = useState(false);
 
+  const pack = lesson ? getPackForLesson(lesson.id) : undefined;
+
   useEffect(() => {
     if (!lesson) {
-      router.replace("/map");
+      go("/map");
       return;
     }
     fetchUnlock(params.lessonId).then((data) => {
       if (data.error || data.unlocked === false) {
-        router.replace(data.error ? "/" : "/map");
+        go(data.error ? "/" : `/map/${pack?.island.id ?? "island-1"}`);
         return;
       }
       setUser(data.user ?? null);
@@ -41,7 +43,7 @@ export default function LessonPage() {
       setCleared(!!data.cleared);
       setReady(true);
     });
-  }, [lesson, params.lessonId, router]);
+  }, [lesson, params.lessonId, pack?.island.id]);
 
   if (!lesson || !ready) {
     return (
@@ -52,14 +54,17 @@ export default function LessonPage() {
   }
 
   const nextGame = nextPlayableGame(lesson, activities);
+  const islandTitle = pack?.island.title ?? "Island";
+  const islandId = pack?.island.id ?? "island-1";
+  const islandOrder = pack?.island.order ?? 1;
 
   return (
     <Shell name={user?.displayName} role={user?.role} pearls={user?.pearls}>
-      <Link href="/map" className="text-sm text-teal-800 underline">
-        ← Coral Cove map
+      <Link href={`/map/${islandId}`} className="text-sm text-teal-800 underline">
+        ← {islandTitle} map
       </Link>
       <p className="mt-3 text-sm uppercase tracking-widest text-teal-800/70">
-        Island 1 · Stage {lesson.order}
+        Island {islandOrder} · Stage {lesson.order}
       </p>
       <h1 className="font-display text-4xl text-teal-950">{lesson.title}</h1>
       <p className="mt-1 text-teal-900/75">

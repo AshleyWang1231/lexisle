@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { Shell } from "@/components/ui/Shell";
 import { fetchContent, fetchMe, submitHarbor } from "@/lib/client-api";
 
 type PackLite = {
+  island?: { id: string; title: string };
   harborCheck: {
     readingItems: { prompt: string; choices: string[]; answer: string; mapsToLesson: string }[];
     spellingItems: { promptAudioHint: string; answer: string; mapsToLesson: string }[];
@@ -13,9 +15,13 @@ type PackLite = {
   };
 };
 
-export default function HarborCheckPage() {
+function HarborCheckInner() {
+  const searchParams = useSearchParams();
+  const islandId = searchParams.get("island") ?? "island-1";
   const [pack, setPack] = useState<PackLite | null>(null);
-  const [user, setUser] = useState<{ displayName?: string; role?: string; pearls?: number } | null>(null);
+  const [user, setUser] = useState<{ displayName?: string; role?: string; pearls?: number } | null>(
+    null,
+  );
   const [track, setTrack] = useState<"reading" | "spelling">("reading");
   const [index, setIndex] = useState(0);
   const [errors, setErrors] = useState(0);
@@ -29,11 +35,18 @@ export default function HarborCheckPage() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    fetchContent()
+    setPack(null);
+    setTrack("reading");
+    setIndex(0);
+    setErrors(0);
+    setResults([]);
+    setDone(null);
+    setInput("");
+    fetchContent(islandId)
       .then(setPack)
       .catch(() => setPack(null));
     fetchMe().then((d) => setUser(d.user));
-  }, []);
+  }, [islandId]);
 
   const items = useMemo(() => {
     if (!pack) return [];
@@ -46,12 +59,9 @@ export default function HarborCheckPage() {
     nextResults: { answer: string; correct: boolean; mapsToLesson: string }[],
   ) {
     setBusy(true);
-    const data = await submitHarbor({ track, results: nextResults });
+    const data = await submitHarbor({ track, results: nextResults, islandId });
     setBusy(false);
     setDone({ score: data.score, maxScore: data.maxScore, bothComplete: data.bothComplete });
-    if (track === "reading" && !data.bothComplete) {
-      // offer spelling next via UI
-    }
   }
 
   function choose(answer: string) {
@@ -99,6 +109,7 @@ export default function HarborCheckPage() {
     <Shell name={user?.displayName} role={user?.role} pearls={user?.pearls}>
       <h1 className="font-display text-4xl text-teal-950">Harbor Check</h1>
       <p className="mt-2 text-teal-900/80">
+        {pack.island?.title ? `${pack.island.title} · ` : ""}
         Placement for reading & spelling. Stops after {pack.harborCheck.stopAfterErrors} errors per
         track.
       </p>
@@ -113,8 +124,8 @@ export default function HarborCheckPage() {
               Continue to spelling
             </button>
           ) : (
-            <Link href="/map" className="btn-primary inline-block">
-              See my targets on the map
+            <Link href={`/map/${islandId}`} className="btn-primary inline-block">
+              Back to island map
             </Link>
           )}
         </div>
@@ -164,5 +175,19 @@ export default function HarborCheckPage() {
         </div>
       ) : null}
     </Shell>
+  );
+}
+
+export default function HarborCheckPage() {
+  return (
+    <Suspense
+      fallback={
+        <Shell>
+          <p>Loading Harbor Check…</p>
+        </Shell>
+      }
+    >
+      <HarborCheckInner />
+    </Suspense>
   );
 }

@@ -1,11 +1,12 @@
-import { getContentPack } from "@/lib/content";
+import { getAllPacks } from "@/lib/content";
 
 export function generateStaticParams() {
-  const pack = getContentPack();
   const params: { lessonId: string; templateId: string }[] = [];
-  for (const lesson of pack.lessons) {
-    for (const game of lesson.games) {
-      params.push({ lessonId: lesson.id, templateId: game.templateId });
+  for (const pack of getAllPacks()) {
+    for (const lesson of pack.lessons) {
+      for (const game of lesson.games) {
+        params.push({ lessonId: lesson.id, templateId: game.templateId });
+      }
     }
   }
   return params;

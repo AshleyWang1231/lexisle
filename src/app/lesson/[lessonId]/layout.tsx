@@ -1,7 +1,7 @@
-import { getContentPack } from "@/lib/content";
+import { getAllPacks } from "@/lib/content";
 
 export function generateStaticParams() {
-  return getContentPack().lessons.map((l) => ({ lessonId: l.id }));
+  return getAllPacks().flatMap((p) => p.lessons.map((l) => ({ lessonId: l.id })));
 }
 
 export default function LessonLayout({ children }: { children: React.ReactNode }) {

@@ -1,6 +1,6 @@
 # LexIsle
 
-Original-IP structured literacy MVP: Harbor Check → Coral Cove lessons → Phaser games → Pearls → Teacher Desk → SM-2 Pearl Practice.
+Original-IP structured literacy MVP: Harbor Check → island maps → Phaser games → Pearls → Teacher Desk → SM-2 Pearl Practice.
 
 ## Quick start (local, full stack)
 
@@ -12,25 +12,21 @@ npm run dev
 
 Open http://localhost:3000
 
-- **Play as student** — Harbor Check, island map, games, Pearl Practice, avatar
+- **Play Island 1 / 2 / 6** — Coral Cove, Shimmer Shoals, Tidechoir Cay
 - **Open Teacher Desk** — progress table + CSV/paste word import
 
 Demo accounts are seeded automatically (`student@lexisle.demo` / `teacher@lexisle.demo`) via cookie login — no password.
 
 ## GitHub Pages preview (static demo)
 
-Live URL (after Actions deploy + Pages enabled):
-
 **https://ashleywang1231.github.io/lexisle/**
 
-### How to play on the preview
+### How to play
 
-1. Open the URL above.
-2. Click **Play Island 1** (demo login, no password).
-3. On the **Coral Cove** map, enter **Stage 1** (or Harbor Check first).
+1. Open the URL.
+2. Click **Play Island 1**, **Play Island 2**, or **Play Island 6**.
+3. Enter **Stage 1** on that island’s map (or Harbor Check).
 4. Play required games (≥ 8/10) to unlock the next stage.
-
-**Island 6** is not on this branch — only Island 1 (Coral Cove) is in the preview.
 
 Progress is stored in the browser (`localStorage`). No secrets or SQLite on Pages.
 
@@ -38,8 +34,7 @@ Progress is stored in the browser (`localStorage`). No secrets or SQLite on Page
 
 1. Repo **Settings → Pages**.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Merge/push this branch (or run the **Deploy GitHub Pages** workflow). Wait for the green deploy.
-4. Open https://ashleywang1231.github.io/lexisle/
+3. Push `main` (or run **Deploy GitHub Pages**). Wait for green deploy.
 
 Local static build check:
 
@@ -55,7 +50,11 @@ Static Pages build: `output: 'export'` + client-side demo store (API routes stas
 
 ## Content
 
-Island 1 pack: `content/packs/island-1-content-pack.json` (10 lessons + Harbor Check items).
+- Island 1: `content/packs/island-1-content-pack.json` — Coral Cove
+- Island 2: `content/packs/island-2-content-pack.json` — Shimmer Shoals (digraphs & blends)
+- Island 6: `content/packs/island-6-content-pack.json` — Tidechoir Cay (long vowels / patterns / affixes, pedagogy aligned to mid-phonics skills 71–80)
+
+Check Island 6 pack: `npm run check:island6`
 
 ## IP
 

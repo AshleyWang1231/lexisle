@@ -1,6 +1,7 @@
 import {
   getContentPack,
   getLesson,
+  getPackForLesson,
   READING_TEMPLATES,
   SPELLING_TEMPLATES,
 } from "./content";
@@ -205,7 +206,8 @@ export function demoGameComplete(body: {
   const state = load();
   if (!state.user) return { error: "Login required", status: 401 as const };
 
-  const pack = getContentPack();
+  const pack =
+    (body.lessonId ? getPackForLesson(body.lessonId) : undefined) ?? getContentPack();
   const passed = body.score >= pack.passRule.minScore;
   const itemResults = body.itemResults ?? [];
   const minutes = Math.max(1, Math.ceil((body.durationSec ?? 60) / 60));
@@ -287,12 +289,13 @@ export function demoGameComplete(body: {
 export function demoHarborSubmit(body: {
   track: string;
   results: { answer: string; correct: boolean; mapsToLesson: string }[];
+  islandId?: string;
 }) {
   const state = load();
   if (!state.user || state.user.role !== "student") {
     return { error: "Student login required", status: 401 as const };
   }
-  const pack = getContentPack();
+  const pack = getContentPack(body.islandId ?? "island-1");
   const track = body.track === "spelling" ? "spelling" : "reading";
   const results = body.results ?? [];
   const score = results.filter((r) => r.correct).length;
